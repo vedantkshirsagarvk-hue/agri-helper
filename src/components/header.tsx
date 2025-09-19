@@ -21,8 +21,8 @@ interface WeatherData {
  * - Styled with Tailwind CSS and uses conditional rendering for the modal to avoid external UI libraries.
  */
 export default function Header(): JSX.Element {
-  // IMPORTANT: Replace with your actual OpenWeatherMap API key
-  const OPENWEATHERMAP_API_KEY = "YOUR_OPENWEATHERMAP_API_KEY";
+  // Reads the API key from environment variables.
+  const OPENWEATHERMAP_API_KEY = process.env.NEXT_PUBLIC_OPENWEATHERMAP_API_KEY;
 
   const [location, setLocation] = useState<string>("");
   const [weather, setWeather] = useState<WeatherData | null>(null);
@@ -44,7 +44,7 @@ export default function Header(): JSX.Element {
 
   // Effect to fetch weather whenever the location changes
   useEffect(() => {
-    if (location && OPENWEATHERMAP_API_KEY !== "YOUR_OPENWEATHERMAP_API_KEY") {
+    if (location && OPENWEATHERMAP_API_KEY && OPENWEATHERMAP_API_KEY !== "YOUR_OPENWEATHERMAP_API_KEY") {
       const fetchWeather = async () => {
         const url = `https://api.openweathermap.org/data/2.5/weather?q=${location}&units=metric&appid=${OPENWEATHERMAP_API_KEY}`;
         try {
@@ -95,7 +95,8 @@ export default function Header(): JSX.Element {
                 🌡 {weather.main.temp.toFixed(1)}°C | {weather.weather[0].description}
               </div>
             ) : (
-                 location && <div className="text-sm opacity-70">Loading weather...</div>
+                 location && OPENWEATHERMAP_API_KEY && OPENWEATHERMAP_API_KEY !== 'YOUR_OPENWEATHERMAP_API_KEY' ? 
+                 <div className="text-sm opacity-70">Loading weather...</div> : null
             )}
           </div>
           <button
@@ -115,7 +116,7 @@ export default function Header(): JSX.Element {
           aria-modal="true"
         >
           <div className="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm mx-4">
-            <h2 className="text-xl font-bold mb-4">Set Your Location</h2>
+            <h2 className="text-xl font-bold mb-4 text-gray-800">Set Your Location</h2>
             <p className="text-sm text-gray-600 mb-4">
               Enter your city, village, or PIN code to get relevant weather information.
             </p>
