@@ -1,3 +1,4 @@
+
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -17,11 +18,11 @@ import {
   LineChart,
   CloudSun,
   Settings,
-  Store,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDashboardActions } from "@/hooks/use-dashboard-actions";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "dashboard" },
@@ -53,24 +54,28 @@ export default function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="border-b">
-        <div className="h-12 flex items-center px-2">
+        <div className="h-14 flex items-center px-4">
             <Logo />
         </div>
       </SidebarHeader>
-      <SidebarContent className="p-2">
+      <SidebarContent className="p-4">
         <SidebarMenu>
-          {navItems.map((item) => (
-            <SidebarMenuItem key={item.label}>
+          {navItems.map((item, index) => (
+            <SidebarMenuItem key={item.label} 
+              style={{ animationDelay: `${index * 100}ms` }} 
+              className="animate-fade-in-down opacity-0"
+            >
               <SidebarMenuButton
                 href={item.href}
                 onClick={item.action ? () => handleAction(item.action) : (item.href && item.href.startsWith('#')) ? (e: any) => handleScroll(e, item.href!) : undefined}
                 isActive={pathname === item.href && !item.href?.startsWith('#')}
                 asChild={!!item.href}
                 tooltip={t(item.label as any)}
+                className="transition-transform transform hover:scale-105"
               >
                 <a href={item.href}>
                   <item.icon />
-                  <span>{t(item.label as any)}</span>
+                  <span className="group-data-[collapsible=icon]:hidden">{t(item.label as any)}</span>
                 </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -80,9 +85,9 @@ export default function AppSidebar() {
       <SidebarFooter className="p-2 border-t">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" tooltip={t('settings')}>
+            <SidebarMenuButton href="#" tooltip={t('settings')} className="transition-transform transform hover:scale-105">
               <Settings />
-              <span>{t('settings')}</span>
+              <span className="group-data-[collapsible=icon]:hidden">{t('settings')}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
