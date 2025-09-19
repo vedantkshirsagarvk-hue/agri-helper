@@ -32,6 +32,8 @@ import { useTranslation } from "@/hooks/use-translation";
 import { useLocation } from "@/hooks/use-location";
 import locationData from "@/lib/india-locations.json";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
+import { reverseGeocode } from "@/ai/flows/reverse-geocode-flow";
 
 export default function Header() {
   const { t, setLanguage, language } = useTranslation();
@@ -89,33 +91,24 @@ export default function Header() {
       async (position) => {
         try {
           const { latitude, longitude } = position.coords;
-          const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`
-          );
-          const data = await response.json();
+          const geocodeResult = await reverseGeocode({ latitude, longitude });
           
-          if (data.address && data.address.country_code === 'in') {
-            const detectedState = data.address.state;
-            const detectedDistrict = data.address.state_district || data.address.county;
-
-            const foundState = locationData.states.find(s => s.name.toLowerCase() === detectedState.toLowerCase());
-
+          if (geocodeResult && geocodeResult.state && geocodeResult.district) {
+            const foundState = locationData.states.find(s => s.name.toLowerCase() === geocodeResult.state.toLowerCase());
             if (foundState) {
-              const districtName = detectedDistrict.replace(/ district/i, '').trim();
-              const foundDistrict = foundState.districts.find(d => d.toLowerCase() === districtName.toLowerCase());
-
+              const foundDistrict = foundState.districts.find(d => d.toLowerCase() === geocodeResult.district.toLowerCase());
               if (foundDistrict) {
                 setLocation({ state: foundState.name, district: foundDistrict });
                 setIsLocationModalOpen(false);
                 toast({ title: "Location detected successfully!" });
               } else {
-                toast({ variant: "destructive", title: `Could not find a matching district for "${districtName}".`});
+                 toast({ variant: "destructive", title: `Could not find a matching district for "${geocodeResult.district}".`});
               }
             } else {
-              toast({ variant: "destructive", title: `Could not find a matching state for "${detectedState}".`});
+              toast({ variant: "destructive", title: `Could not find a matching state for "${geocodeResult.state}".`});
             }
           } else {
-            toast({ variant: "destructive", title: "Could not determine a location in India."});
+             toast({ variant: "destructive", title: "Could not determine location from coordinates."});
           }
 
         } catch (error) {
@@ -146,7 +139,7 @@ export default function Header() {
             <Logo />
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-4">
            <Button
             variant="ghost"
             className="flex items-center gap-2"
@@ -190,7 +183,7 @@ export default function Header() {
         </div>
       </header>
 
-      <Dialog open={isLocationModalOpen} onOpenChange={(isOpen) => { if (location || !isOpen) setIsLocationModalOpen(isOpen)}}>
+      <Dialog open={isLocationModalOpen} onOpenChange={(isOpen) => { if (location || !isOpen) setIsLocationModalOpen(isOpen); }}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('selectLocation')}</DialogTitle>
@@ -239,7 +232,7 @@ export default function Header() {
               >
                 <SelectTrigger className="col-span-4">
                   <SelectValue placeholder={t('selectDistrict')} />
-                </SelectTrigger>
+                </Trigger>
                 <SelectContent>
                   {districts.map((d) => (
                     <SelectItem key={d} value={d}>
