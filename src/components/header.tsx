@@ -15,7 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
 import { SidebarTrigger } from "./ui/sidebar";
-import { Globe, User, MapPin, LocateFixed, Loader2 } from "lucide-react";
+import { Globe, User, MapPin } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import {
   Dialog,
@@ -34,15 +34,11 @@ import {
 } from "@/components/ui/select";
 import locationData from "@/lib/india-locations.json";
 import { useLocation } from "@/hooks/use-location";
-import { useToast } from "@/hooks/use-toast";
-
 
 export default function Header() {
   const { language, setLanguage, t } = useTranslation();
   const { location, setLocation } = useLocation();
-  const { toast } = useToast();
   const [isLocationModalOpen, setIsLocationModalOpen] = React.useState(false);
-  const [isLocating, setIsLocating] = React.useState(false);
 
   const [selectedState, setSelectedState] = React.useState<string>("");
   const [selectedDistrict, setSelectedDistrict] = React.useState<string>("");
@@ -52,63 +48,6 @@ export default function Header() {
       setLocation({ state: selectedState, district: selectedDistrict });
       setIsLocationModalOpen(false);
     }
-  };
-
-  const handleAutoSelect = () => {
-    setIsLocating(true);
-    navigator.geolocation.getCurrentPosition(
-      async (position) => {
-        try {
-          const { latitude, longitude } = position.coords;
-          const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
-          const data = await response.json();
-
-          if (data && data.address) {
-            const state = data.address.state;
-            const district = data.address.state_district || data.address.county || data.address.city;
-
-             // Normalize district name
-            const normalizedDistrict = district.replace(/ district$/i, '').trim();
-
-            const stateExists = locationData.states.find(s => s.name === state);
-            if (stateExists && stateExists.districts.includes(normalizedDistrict)) {
-              const newLocation = { state, district: normalizedDistrict };
-              setLocation(newLocation);
-              setSelectedState(newLocation.state);
-              setSelectedDistrict(newLocation.district);
-              toast({
-                title: t('locationSet'),
-                description: `${newLocation.district}, ${newLocation.state}`,
-              });
-            } else {
-               throw new Error("Location not supported");
-            }
-          } else {
-            throw new Error("Could not geocode location");
-          }
-        } catch (error) {
-           console.error("Geolocation error:", error);
-            toast({
-              variant: "destructive",
-              title: t('locationError'),
-              description: t('locationErrorDescription'),
-            });
-        } finally {
-            setIsLocating(false);
-            setIsLocationModalOpen(false);
-        }
-      },
-      (error) => {
-        console.error("Geolocation error:", error);
-        toast({
-          variant: "destructive",
-          title: t('locationError'),
-          description: t('locationErrorDescription'),
-        });
-        setIsLocating(false);
-      },
-      { timeout: 10000 }
-    );
   };
 
   const districts = selectedState
@@ -196,20 +135,6 @@ export default function Header() {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
-            <Button variant="outline" onClick={handleAutoSelect} disabled={isLocating}>
-              {isLocating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LocateFixed className="mr-2 h-4 w-4" />}
-              {t('autoSelectLocation')}
-            </Button>
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t" />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-background px-2 text-muted-foreground">
-                  {t('orManuallySelect')}
-                </span>
-              </div>
-            </div>
             <div className="grid gap-2">
               <Select onValueChange={setSelectedState} value={selectedState}>
                 <SelectTrigger>
