@@ -27,15 +27,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Logo } from "./logo";
-import { MapPin, Globe, User, LogOut, Languages } from "lucide-react";
+import { MapPin, User, LogOut, Languages, LocateFixed, Loader2 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useLocation } from "@/hooks/use-location";
 import locationData from "@/lib/india-locations.json";
+import { reverseGeocode } from "@/ai/flows/reverse-geocode-flow";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Header() {
   const { t, setLanguage, language } = useTranslation();
   const { location, setLocation } = useLocation();
+  const { toast } = useToast();
   const [isLocationModalOpen, setIsLocationModalOpen] = React.useState(false);
+  const [isDetecting, setIsDetecting] = React.useState(false);
   const [selectedState, setSelectedState] = React.useState<string | null>(location?.state || null);
   const [selectedDistrict, setSelectedDistrict] = React.useState<string | null>(location?.district || null);
 
@@ -47,12 +51,8 @@ export default function Header() {
     if (location) {
       setSelectedState(location.state);
       setSelectedDistrict(location.district);
-    }
-  }, [location]);
-  
-  React.useEffect(() => {
-    // Open the modal if no location is set
-    if (!location) {
+    } else {
+      // If no location is set, open the modal.
       setIsLocationModalOpen(true);
     }
   }, [location]);
@@ -73,6 +73,54 @@ export default function Header() {
     if (lang === "en" || lang === "hi" || lang === "mr") {
       setLanguage(lang);
     }
+  };
+
+  const handleAutoDetect = () => {
+    setIsDetecting(true);
+    if (!navigator.geolocation) {
+      toast({
+        variant: "destructive",
+        title: "Geolocation is not supported by your browser.",
+      });
+      setIsDetecting(false);
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        try {
+          const { latitude, longitude } = position.coords;
+          const result = await reverseGeocode({ latitude, longitude });
+          
+          const foundState = locationData.states.find(s => s.name.toLowerCase() === result.state.toLowerCase());
+          if (foundState) {
+            const foundDistrict = foundState.districts.find(d => d.toLowerCase() === result.district.toLowerCase());
+            if (foundDistrict) {
+              setLocation({ state: foundState.name, district: foundDistrict });
+              setIsLocationModalOpen(false);
+            } else {
+              toast({ variant: "destructive", title: "Could not find a matching district for your location."});
+            }
+          } else {
+            toast({ variant: "destructive", title: "Could not find a matching state for your location."});
+          }
+        } catch (error) {
+          console.error("Reverse geocoding error:", error);
+          toast({ variant: "destructive", title: "Failed to determine your location." });
+        } finally {
+          setIsDetecting(false);
+        }
+      },
+      (error) => {
+        console.error("Geolocation error:", error);
+        toast({
+          variant: "destructive",
+          title: "Could not access your location.",
+          description: "Please ensure location services are enabled and permissions are granted.",
+        });
+        setIsDetecting(false);
+      }
+    );
   };
 
   return (
@@ -128,7 +176,7 @@ export default function Header() {
         </div>
       </header>
 
-      <Dialog open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen}>
+      <Dialog open={isLocationModalOpen} onOpenChange={(isOpen) => { if (location || !isOpen) setIsLocationModalOpen(isOpen)}}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('selectLocation')}</DialogTitle>
@@ -137,6 +185,24 @@ export default function Header() {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
+            <Button variant="outline" onClick={handleAutoDetect} disabled={isDetecting}>
+              {isDetecting ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <LocateFixed className="mr-2 h-4 w-4" />
+              )}
+              {t('autoDetectLocation')}
+            </Button>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  Or manually
+                </span>
+              </div>
+            </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Select onValueChange={handleStateChange} value={selectedState || ""}>
                 <SelectTrigger className="col-span-4">

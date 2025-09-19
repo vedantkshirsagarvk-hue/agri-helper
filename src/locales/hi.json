@@ -24,12 +24,13 @@
   "errorOccurred": "एक त्रुटि हुई। कृपया दोबारा प्रयास करें।",
   "selectCrop": "फसल चुनें",
   "selectLocation": "स्थान चुनें",
-  "selectLocationDescription": "स्थानीय जानकारी प्राप्त करने के लिए अपना राज्य और जिला चुनें।",
+  "selectLocationDescription": "स्थानीय जानकारी प्राप्त करने के लिए अपना राज्य और जिला चुनें, या हमें इसे स्वतः पता लगाने दें।",
   "selectState": "राज्य चुनें",
   "selectDistrict": "जिला चुनें",
   "save": "सहेजें",
   "plantType": "पौधे का प्रकार",
   "soilType": "मिट्टी का प्रकार",
-  "diagnoseAnother": "दूसरा निदान करें"
+  "diagnoseAnother": "दूसरा निदान करें",
+  "autoDetectLocation": "मेरा स्थान स्वतः पता करें"
 }
     

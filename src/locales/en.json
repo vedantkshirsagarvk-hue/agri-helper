@@ -24,12 +24,13 @@
   "errorOccurred": "An error occurred. Please try again.",
   "selectCrop": "Select Crop",
   "selectLocation": "Select Location",
-  "selectLocationDescription": "Select your state and district to get localized information.",
+  "selectLocationDescription": "Select your state and district to get localized information, or let us auto-detect it for you.",
   "selectState": "Select State",
   "selectDistrict": "Select District",
   "save": "Save",
   "plantType": "Plant Type",
   "soilType": "Soil Type",
-  "diagnoseAnother": "Diagnose Another"
+  "diagnoseAnother": "Diagnose Another",
+  "autoDetectLocation": "Auto-Detect My Location"
 }
     

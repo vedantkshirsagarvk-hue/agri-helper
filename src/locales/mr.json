@@ -24,12 +24,13 @@
   "errorOccurred": "एक त्रुटी आली. कृपया पुन्हा प्रयत्न करा.",
   "selectCrop": "पीक निवडा",
   "selectLocation": "स्थान निवडा",
-  "selectLocationDescription": "स्थानिकीकृत माहिती मिळविण्यासाठी आपले राज्य आणि जिल्हा निवडा.",
+  "selectLocationDescription": "स्थानिकीकृत माहिती मिळविण्यासाठी आपले राज्य आणि जिल्हा निवडा, किंवा आम्हाला ते स्वयंचलितपणे शोधू द्या.",
   "selectState": "राज्य निवडा",
   "selectDistrict": "जिल्हा निवडा",
   "save": "जतन करा",
   "plantType": "वनस्पतीचा प्रकार",
   "soilType": "मातीचा प्रकार",
-  "diagnoseAnother": "दुसरे निदान करा"
+  "diagnoseAnother": "दुसरे निदान करा",
+  "autoDetectLocation": "माझे स्थान स्वयंचलितपणे शोधा"
 }
     
