@@ -18,6 +18,7 @@ import {
   LineChart,
   CloudSun,
   Settings,
+  Store,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
@@ -59,7 +60,7 @@ export default function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent className="p-4">
-        <SidebarMenu>
+        <SidebarMenu className="flex-row justify-around">
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
@@ -68,11 +69,11 @@ export default function AppSidebar() {
                 isActive={pathname === item.href && !item.href?.startsWith('#')}
                 asChild={!!item.href}
                 tooltip={t(item.label as any)}
-                className="transition-transform transform hover:scale-105"
+                className="flex-col h-auto"
               >
                 <a href={item.href}>
                   <item.icon />
-                  <span className="group-data-[collapsible=icon]:hidden">{t(item.label as any)}</span>
+                  <span className="text-xs mt-1 group-data-[collapsible=icon]:hidden">{t(item.label as any)}</span>
                 </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -81,6 +82,12 @@ export default function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-2 border-t">
         <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton href="/store" tooltip={t('store')} className="transition-transform transform hover:scale-105" isActive={pathname === '/store'}>
+              <Store />
+              <span className="group-data-[collapsible=icon]:hidden">{t('store')}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton href="#" tooltip={t('settings')} className="transition-transform transform hover:scale-105">
               <Settings />
