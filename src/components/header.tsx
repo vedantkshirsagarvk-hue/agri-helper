@@ -233,7 +233,7 @@ export default function Header() {
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Select
-                onValueChange={setSelectedDistrict}
+                onValuechange={setSelectedDistrict}
                 value={selectedDistrict || ""}
                 disabled={!selectedState}
               >
