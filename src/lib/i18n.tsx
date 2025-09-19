@@ -40,3 +40,4 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     </TranslationContext.Provider>
   );
 };
+    

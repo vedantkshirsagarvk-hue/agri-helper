@@ -20,11 +20,12 @@ import {
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
+import { useDashboardActions } from "@/hooks/use-dashboard-actions";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "dashboard" },
-  { href: "#chatbot", icon: Bot, label: "chatbot" },
-  { href: "#pest-detector", icon: ScanEye, label: "pestDetector" },
+  { action: "openChatbot", icon: Bot, label: "chatbot" },
+  { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
   { href: "#weather", icon: CloudSun, label: "weather" },
 ];
@@ -32,6 +33,12 @@ const navItems = [
 export default function AppSidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
+  const { openChatbot, openPestDetector } = useDashboardActions();
+
+  const handleAction = (action?: string) => {
+    if (action === 'openChatbot') openChatbot();
+    if (action === 'openPestDetector') openPestDetector();
+  };
 
   return (
     <Sidebar>
@@ -46,14 +53,22 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 href={item.href}
+                onClick={item.action ? () => handleAction(item.action) : undefined}
                 isActive={pathname === item.href}
-                asChild
+                asChild={!!item.href}
                 tooltip={t(item.label as any)}
               >
-                <a href={item.href}>
-                  <item.icon />
-                  <span>{t(item.label as any)}</span>
-                </a>
+                {item.href ? (
+                   <a href={item.href}>
+                    <item.icon />
+                    <span>{t(item.label as any)}</span>
+                  </a>
+                ) : (
+                  <>
+                    <item.icon />
+                    <span>{t(item.label as any)}</span>
+                  </>
+                )}
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
@@ -72,3 +87,4 @@ export default function AppSidebar() {
     </Sidebar>
   );
 }
+    

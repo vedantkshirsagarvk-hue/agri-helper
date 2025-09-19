@@ -22,5 +22,12 @@
   "remedy": "Remedy",
   "analyzing": "Analyzing...",
   "errorOccurred": "An error occurred. Please try again.",
-  "selectCrop": "Select Crop"
+  "selectCrop": "Select Crop",
+  "selectLocation": "Select Location",
+  "selectLocationDescription": "Choose your state and district for localized information.",
+  "selectState": "Select State",
+  "selectDistrict": "Select District",
+  "save": "Save"
 }
+
+    

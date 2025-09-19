@@ -22,5 +22,11 @@
   "remedy": "उपाय",
   "analyzing": "विश्लेषण करत आहे...",
   "errorOccurred": "एक त्रुटी आली. कृपया पुन्हा प्रयत्न करा.",
-  "selectCrop": "पीक निवडा"
+  "selectCrop": "पीक निवडा",
+  "selectLocation": "स्थान निवडा",
+  "selectLocationDescription": "स्थानिकीकृत माहितीसाठी आपले राज्य आणि जिल्हा निवडा.",
+  "selectState": "राज्य निवडा",
+  "selectDistrict": "जिल्हा निवडा",
+  "save": "जतन करा"
 }
+    

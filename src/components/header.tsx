@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,11 +15,53 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
 import { SidebarTrigger } from "./ui/sidebar";
-import { Globe, User } from "lucide-react";
+import { Globe, User, MapPin } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import locationData from "@/lib/india-locations.json";
+
+interface Location {
+  state: string;
+  district: string;
+}
 
 export default function Header() {
   const { language, setLanguage, t } = useTranslation();
+  const [location, setLocation] = React.useState<Location | null>(null);
+  const [isLocationModalOpen, setIsLocationModalOpen] = React.useState(false);
+  const [selectedState, setSelectedState] = React.useState<string>("");
+  const [selectedDistrict, setSelectedDistrict] = React.useState<string>("");
+
+  const handleLocationSave = () => {
+    if (selectedState && selectedDistrict) {
+      setLocation({ state: selectedState, district: selectedDistrict });
+      setIsLocationModalOpen(false);
+    }
+  };
+
+  const districts = selectedState
+    ? locationData.states.find((s) => s.name === selectedState)?.districts || []
+    : [];
+
+  React.useEffect(() => {
+    // Reset district when state changes
+    setSelectedDistrict("");
+  }, [selectedState]);
+
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
@@ -30,6 +73,11 @@ export default function Header() {
       </div>
 
       <div className="flex items-center gap-4">
+        <Button variant="ghost" size="sm" onClick={() => setIsLocationModalOpen(true)} className="gap-1.5">
+          <MapPin className="h-4 w-4" />
+          <span className="hidden sm:inline">{location ? `${location.district}, ${location.state}` : t('selectLocation')}</span>
+          <span className="sm:hidden">{location ? `${location.district}` : t('selectLocation')}</span>
+        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon">
@@ -70,6 +118,51 @@ export default function Header() {
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
+
+      <Dialog open={isLocationModalOpen} onOpenChange={setIsLocationModalOpen}>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>{t('selectLocation')}</DialogTitle>
+            <DialogDescription>
+              {t('selectLocationDescription')}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Select onValueChange={setSelectedState} value={selectedState}>
+                <SelectTrigger className="col-span-4">
+                  <SelectValue placeholder={t('selectState')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {locationData.states.map((state) => (
+                    <SelectItem key={state.name} value={state.name}>
+                      {state.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Select onValueChange={setSelectedDistrict} value={selectedDistrict} disabled={!selectedState}>
+                <SelectTrigger className="col-span-4">
+                  <SelectValue placeholder={t('selectDistrict')} />
+                </SelectTrigger>
+                <SelectContent>
+                  {districts.map((district) => (
+                    <SelectItem key={district} value={district}>
+                      {district}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter>
+            <Button type="submit" onClick={handleLocationSave} disabled={!selectedState || !selectedDistrict}>{t('save')}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </header>
   );
 }
+    

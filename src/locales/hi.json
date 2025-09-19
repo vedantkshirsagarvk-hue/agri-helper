@@ -22,5 +22,11 @@
   "remedy": "उपचार",
   "analyzing": "विश्लेषण हो रहा है...",
   "errorOccurred": "एक त्रुटि हुई। कृपया दोबारा प्रयास करें।",
-  "selectCrop": "फसल चुनें"
+  "selectCrop": "फसल चुनें",
+  "selectLocation": "स्थान चुनें",
+  "selectLocationDescription": "स्थानीय जानकारी के लिए अपना राज्य और जिला चुनें।",
+  "selectState": "राज्य चुनें",
+  "selectDistrict": "जिला चुनें",
+  "save": "सहेजें"
 }
+    
