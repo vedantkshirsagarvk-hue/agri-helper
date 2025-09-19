@@ -54,12 +54,12 @@ export default function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="border-b">
-        <div className="h-14 flex items-center px-4">
+        <div className="h-14 flex items-center px-4 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-2">
             <Logo />
         </div>
       </SidebarHeader>
-      <SidebarContent className="p-4">
-        <SidebarMenu className="flex-row justify-around">
+      <SidebarContent className="p-2">
+        <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
@@ -67,11 +67,12 @@ export default function AppSidebar() {
                 onClick={item.action ? () => handleAction(item.action) : (item.href && item.href.startsWith('#')) ? (e: any) => handleScroll(e, item.href!) : undefined}
                 isActive={pathname === item.href && !item.href?.startsWith('#')}
                 asChild={!!item.href}
-                tooltip={t(item.label as any)}
-                className="flex-col h-12 w-12"
+                tooltip={{ children: t(item.label as any), side: 'right' }}
+                className="justify-start"
               >
-                <a href={item.href}>
+                <a href={item.href} className="flex items-center gap-2">
                   <item.icon />
+                  <span className="group-data-[collapsible=icon]:hidden">{t(item.label as any)}</span>
                 </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -81,7 +82,7 @@ export default function AppSidebar() {
       <SidebarFooter className="p-2 border-t">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton href="#" tooltip={t('settings')} className="transition-transform transform hover:scale-105">
+            <SidebarMenuButton href="#" tooltip={{ children: t('settings'), side: 'right' }} className="justify-start">
               <Settings />
               <span className="group-data-[collapsible=icon]:hidden">{t('settings')}</span>
             </SidebarMenuButton>
