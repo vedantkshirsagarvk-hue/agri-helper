@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/use-translation";
-import { Cloud, CloudRain, Sun, type LucideIcon } from "lucide-react";
+import { Cloud, CloudRain, Sun, CloudSun, type LucideIcon } from "lucide-react";
 
 type WeatherData = {
   city: string;
