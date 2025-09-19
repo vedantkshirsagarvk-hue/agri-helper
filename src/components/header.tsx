@@ -183,7 +183,14 @@ export default function Header() {
         </div>
       </header>
 
-      <Dialog open={isLocationModalOpen} onOpenChange={(isOpen) => { if (location || !isOpen) setIsLocationModalOpen(isOpen); }}>
+      <Dialog
+        open={isLocationModalOpen}
+        onOpenChange={(isOpen) => {
+          if (location || !isOpen) {
+            setIsLocationModalOpen(isOpen);
+          }
+        }}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('selectLocation')}</DialogTitle>
