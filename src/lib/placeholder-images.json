@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "wheat-field",
+      "description": "A golden wheat field under a blue sky.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "wheat field"
+    },
+    {
+      "id": "tomato-plant",
+      "description": "Close up of ripe tomatoes on a vine.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "tomato plant"
+    },
+    {
+      "id": "sunny-weather",
+      "description": "Bright sun in a clear blue sky.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "sun sky"
+    },
+    {
+      "id": "farmer-plowing",
+      "description": "A farmer plowing a field with a tractor.",
+      "imageUrl": "https://picsum.photos/seed/104/800/600",
+      "imageHint": "farmer tractor"
+    }
+  ]
 }
