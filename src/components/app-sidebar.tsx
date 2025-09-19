@@ -40,6 +40,15 @@ export default function AppSidebar() {
     if (action === 'openPestDetector') openPestDetector();
   };
 
+  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.substring(1);
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <Sidebar>
       <SidebarHeader className="border-b">
@@ -53,22 +62,15 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 href={item.href}
-                onClick={item.action ? () => handleAction(item.action) : undefined}
-                isActive={pathname === item.href}
+                onClick={item.action ? () => handleAction(item.action) : (item.href && item.href.startsWith('#')) ? (e: any) => handleScroll(e, item.href!) : undefined}
+                isActive={pathname === item.href && !item.href?.startsWith('#')}
                 asChild={!!item.href}
                 tooltip={t(item.label as any)}
               >
-                {item.href ? (
-                   <a href={item.href}>
-                    <item.icon />
-                    <span>{t(item.label as any)}</span>
-                  </a>
-                ) : (
-                  <>
-                    <item.icon />
-                    <span>{t(item.label as any)}</span>
-                  </>
-                )}
+                <a href={item.href}>
+                  <item.icon />
+                  <span>{t(item.label as any)}</span>
+                </a>
               </SidebarMenuButton>
             </SidebarMenuItem>
           ))}

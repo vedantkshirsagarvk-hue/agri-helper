@@ -15,7 +15,7 @@
   "askAnything": "Ask anything about farming...",
   "sendMessage": "Send Message",
   "chatbotWelcome": "Hello! I'm your AI farming assistant. How can I help you today?",
-  "uploadCropImage": "Upload a photo of your crop",
+  "uploadCropImage": "Upload a photo of your crop for a detailed analysis",
   "dragAndDrop": "Drag & drop a file here, or click to select a file",
   "diagnose": "Diagnose",
   "diagnosis": "Diagnosis",
@@ -24,10 +24,17 @@
   "errorOccurred": "An error occurred. Please try again.",
   "selectCrop": "Select Crop",
   "selectLocation": "Select Location",
-  "selectLocationDescription": "Choose your state and district for localized information.",
+  "selectLocationDescription": "Get weather and market data for your area. Auto-select or choose manually.",
   "selectState": "Select State",
   "selectDistrict": "Select District",
-  "save": "Save"
+  "save": "Save",
+  "autoSelectLocation": "Auto-Select My Location",
+  "orManuallySelect": "Or Manually Select",
+  "locationSet": "Location Set",
+  "locationError": "Could not get location",
+  "locationErrorDescription": "Please ensure you have allowed location access in your browser.",
+  "plantType": "Plant Type",
+  "soilType": "Soil Type",
+  "diagnoseAnother": "Diagnose Another"
 }
-
     

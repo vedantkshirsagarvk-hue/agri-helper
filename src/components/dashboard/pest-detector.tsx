@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, ChangeEvent } from "react";
+import { useState, useCallback } from "react";
 import Image from "next/image";
 import {
   Dialog,
@@ -10,10 +10,9 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, ScanEye, Upload, AlertCircle, Sparkles, Wand2 } from "lucide-react";
+import { Loader2, ScanEye, Upload, AlertCircle, Sparkles, Wand2, Leaf, Sprout } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDropzone } from "react-dropzone";
 import { detectPestDiseaseAndRemedy } from "@/ai/flows/pest-disease-detection-and-remedy";
@@ -24,6 +23,8 @@ interface PestDetectorProps {
 }
 
 type Result = {
+  plant: string;
+  soil: string;
   diagnosis: string;
   remedy: string;
 };
@@ -91,72 +92,115 @@ export default function PestDetector({ open, onOpenChange }: PestDetectorProps) 
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="sm:max-w-4xl">
         <DialogHeader>
           <DialogTitle className="font-headline flex items-center gap-2">
             <ScanEye className="text-primary" /> {t("pestDetector")}
           </DialogTitle>
           <DialogDescription>{t("uploadCropImage")}</DialogDescription>
         </DialogHeader>
-        <div className="grid gap-6 py-4">
-          {!result && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
             <div {...getRootProps()} className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-12 text-center transition-colors ${isDragActive ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50'}`}>
               <input {...getInputProps()} />
-              {preview ? (
-                <div className="relative h-48 w-full">
+              {preview && !result && (
+                <div className="relative h-64 w-full">
                   <Image src={preview} alt="Crop preview" fill style={{ objectFit: 'contain' }} />
                 </div>
-              ) : (
+              )}
+              {result && preview && (
+                <div className="relative h-64 w-full">
+                  <Image src={preview} alt="Crop preview" fill style={{ objectFit: 'contain' }} />
+                </div>
+              )}
+              {!preview && (
                 <div className="flex flex-col items-center gap-2 text-muted-foreground">
                   <Upload className="h-10 w-10" />
                   <p className="font-semibold">{t('dragAndDrop')}</p>
                 </div>
               )}
             </div>
-          )}
-          {error && (
-            <Alert variant="destructive">
-              <AlertCircle className="h-4 w-4" />
-              <AlertTitle>Error</AlertTitle>
-              <AlertDescription>{error}</AlertDescription>
-            </Alert>
-          )}
 
-          {result && (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg font-headline">
-                    <Wand2 className="h-5 w-5 text-primary" />
-                    {t("diagnosis")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-sm">
-                  {result.diagnosis}
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-lg font-headline">
-                    <Sparkles className="h-5 w-5 text-accent" />
-                    {t("remedy")}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="text-sm">
-                  {result.remedy}
-                </CardContent>
-              </Card>
-            </div>
-          )}
-        </div>
-        <div className="flex justify-end gap-2">
-            {result ? (
-                <Button variant="outline" onClick={resetState}>Diagnose Another</Button>
-            ) : (
-                <Button onClick={handleDiagnose} disabled={!preview || isLoading}>
-                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          <div className="flex flex-col gap-4">
+            {error && (
+              <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error</AlertTitle>
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            )}
+
+            {isLoading && (
+              <div className="flex h-full items-center justify-center">
+                <div className="flex items-center space-x-2 rounded-lg bg-muted px-4 py-2">
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                    <span>{t("analyzing")}</span>
+                  </div>
+              </div>
+            )}
+
+            {result && (
+              <div className="grid grid-cols-1 gap-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <Card>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base font-headline">
+                        <Leaf className="h-5 w-5 text-primary" />
+                        {t("plantType")}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-sm">
+                      {result.plant}
+                    </CardContent>
+                  </Card>
+                   <Card>
+                    <CardHeader className="pb-2">
+                      <CardTitle className="flex items-center gap-2 text-base font-headline">
+                        <Sprout className="h-5 w-5 text-primary" />
+                        {t("soilType")}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-sm">
+                      {result.soil}
+                    </CardContent>
+                  </Card>
+                </div>
+                 <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="flex items-center gap-2 text-base font-headline">
+                      <Wand2 className="h-5 w-5 text-primary" />
+                      {t("diagnosis")}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm">
+                    {result.diagnosis}
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="flex items-center gap-2 text-base font-headline">
+                      <Sparkles className="h-5 w-5 text-accent" />
+                      {t("remedy")}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-sm">
+                    {result.remedy}
+                  </CardContent>
+                </Card>
+              </div>
+            )}
+            
+            {!isLoading && !result && preview && (
+               <div className="flex h-full items-center justify-center">
+                 <Button onClick={handleDiagnose} disabled={!preview || isLoading} size="lg">
                     {isLoading ? t("analyzing") : t("diagnose")}
                 </Button>
+               </div>
+            )}
+          </div>
+        </div>
+        <div className="flex justify-end gap-2">
+            {result && (
+                <Button variant="outline" onClick={resetState}>{t('diagnoseAnother')}</Button>
             )}
         </div>
       </DialogContent>

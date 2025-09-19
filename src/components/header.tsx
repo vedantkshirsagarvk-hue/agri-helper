@@ -15,7 +15,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
 import { SidebarTrigger } from "./ui/sidebar";
-import { Globe, User, MapPin } from "lucide-react";
+import { Globe, User, MapPin, LocateFixed, Loader2 } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import {
   Dialog,
@@ -33,16 +33,17 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import locationData from "@/lib/india-locations.json";
+import { useLocation } from "@/hooks/use-location";
+import { useToast } from "@/hooks/use-toast";
 
-interface Location {
-  state: string;
-  district: string;
-}
 
 export default function Header() {
   const { language, setLanguage, t } = useTranslation();
-  const [location, setLocation] = React.useState<Location | null>(null);
+  const { location, setLocation } = useLocation();
+  const { toast } = useToast();
   const [isLocationModalOpen, setIsLocationModalOpen] = React.useState(false);
+  const [isLocating, setIsLocating] = React.useState(false);
+
   const [selectedState, setSelectedState] = React.useState<string>("");
   const [selectedDistrict, setSelectedDistrict] = React.useState<string>("");
 
@@ -53,9 +54,51 @@ export default function Header() {
     }
   };
 
+  const handleAutoSelect = () => {
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        // In a real app, you'd use a reverse geocoding API here.
+        // For this demo, we'll simulate it and pick a location.
+        setTimeout(() => {
+            const mockLocation = { state: "Maharashtra", district: "Pune" };
+            setLocation(mockLocation);
+            setSelectedState(mockLocation.state);
+            setSelectedDistrict(mockLocation.district);
+            setIsLocating(false);
+            setIsLocationModalOpen(false);
+            toast({
+              title: t('locationSet'),
+              description: `${mockLocation.district}, ${mockLocation.state}`,
+            });
+        }, 1000);
+      },
+      (error) => {
+        console.error("Geolocation error:", error);
+        toast({
+          variant: "destructive",
+          title: t('locationError'),
+          description: t('locationErrorDescription'),
+        });
+        setIsLocating(false);
+      },
+      { timeout: 10000 }
+    );
+  }
+
   const districts = selectedState
     ? locationData.states.find((s) => s.name === selectedState)?.districts || []
     : [];
+
+  React.useEffect(() => {
+    if(location) {
+      setSelectedState(location.state);
+      setSelectedDistrict(location.district);
+    } else {
+        setSelectedState("");
+        setSelectedDistrict("");
+    }
+  }, [location, isLocationModalOpen]);
 
   React.useEffect(() => {
     // Reset district when state changes
@@ -128,9 +171,23 @@ export default function Header() {
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
-            <div className="grid grid-cols-4 items-center gap-4">
+            <Button variant="outline" onClick={handleAutoSelect} disabled={isLocating}>
+              {isLocating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LocateFixed className="mr-2 h-4 w-4" />}
+              {t('autoSelectLocation')}
+            </Button>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                  {t('orManuallySelect')}
+                </span>
+              </div>
+            </div>
+            <div className="grid gap-2">
               <Select onValueChange={setSelectedState} value={selectedState}>
-                <SelectTrigger className="col-span-4">
+                <SelectTrigger>
                   <SelectValue placeholder={t('selectState')} />
                 </SelectTrigger>
                 <SelectContent>
@@ -142,9 +199,9 @@ export default function Header() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
+            <div className="grid gap-2">
               <Select onValueChange={setSelectedDistrict} value={selectedDistrict} disabled={!selectedState}>
-                <SelectTrigger className="col-span-4">
+                <SelectTrigger>
                   <SelectValue placeholder={t('selectDistrict')} />
                 </SelectTrigger>
                 <SelectContent>

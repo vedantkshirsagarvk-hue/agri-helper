@@ -10,11 +10,13 @@ import QuickActionsCard from "@/components/dashboard/quick-actions-card";
 import AiChatbot from "@/components/dashboard/ai-chatbot";
 import PestDetector from "@/components/dashboard/pest-detector";
 import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
+import { Location, LocationProvider, useLocation } from "@/hooks/use-location";
 
 
-export default function DashboardPage() {
+function Dashboard() {
   const [chatbotOpen, setChatbotOpen] = React.useState(false);
   const [pestDetectorOpen, setPestDetectorOpen] = React.useState(false);
+  const { location } = useLocation();
 
   return (
     <SidebarProvider>
@@ -37,8 +39,8 @@ export default function DashboardPage() {
                 onChatbotOpen={() => setChatbotOpen(true)}
                 onPestDetectorOpen={() => setPestDetectorOpen(true)}
               />
-              <WeatherCard />
-              <MarketPricesCard />
+              <WeatherCard location={location} />
+              <MarketPricesCard location={location} />
             </div>
           </main>
         </SidebarInset>
@@ -46,6 +48,14 @@ export default function DashboardPage() {
         <PestDetector open={pestDetectorOpen} onOpenChange={setPestDetectorOpen} />
       </DashboardActionProvider>
     </SidebarProvider>
-  );
+  )
+}
+
+export default function DashboardPage() {
+  return (
+    <LocationProvider>
+      <Dashboard />
+    </LocationProvider>
+  )
 }
     

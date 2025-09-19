@@ -20,8 +20,10 @@ const DetectPestDiseaseAndRemedyInputSchema = z.object({
 export type DetectPestDiseaseAndRemedyInput = z.infer<typeof DetectPestDiseaseAndRemedyInputSchema>;
 
 const DetectPestDiseaseAndRemedyOutputSchema = z.object({
-  diagnosis: z.string().describe('The diagnosis of the crop issue, including pest or disease detected.'),
-  remedy: z.string().describe('Suggested remedies for the detected pest or disease.'),
+  plant: z.string().describe("The type of plant, flower, fruit, or vegetable identified in the image."),
+  soil: z.string().describe("The type of soil identified in the image."),
+  diagnosis: z.string().describe('The diagnosis of the crop issue, including pest, disease, or nutrient deficiency detected.'),
+  remedy: z.string().describe('Suggested remedies for the detected issue, including pesticides or fertilizers.'),
 });
 export type DetectPestDiseaseAndRemedyOutput = z.infer<typeof DetectPestDiseaseAndRemedyOutputSchema>;
 
@@ -33,9 +35,15 @@ const prompt = ai.definePrompt({
   name: 'detectPestDiseaseAndRemedyPrompt',
   input: {schema: DetectPestDiseaseAndRemedyInputSchema},
   output: {schema: DetectPestDiseaseAndRemedyOutputSchema},
-  prompt: `You are an expert in diagnosing crop diseases and pest infestations.  A farmer will upload an image of their crop, and you will analyze the image to detect any diseases or pests.  Based on your diagnosis, you will suggest remedies to treat the problem.
+  prompt: `You are an expert agriculturalist and botanist. Analyze the provided image of a plant and its surrounding soil.
 
-Analyze the following crop image and provide a diagnosis and suggested remedies:
+Your task is to:
+1.  Identify the type of plant, flower, fruit, or vegetable.
+2.  Identify the type of soil visible in the image.
+3.  Diagnose any issues with the plant, such as diseases, pest infestations, or nutrient deficiencies (lack of vitamins).
+4.  Suggest detailed remedies. This should include recommendations for specific pesticides, fertilizers, or other treatments to address the diagnosed problem.
+
+Analyze the following crop image and provide your comprehensive analysis:
 
 {{media url=photoDataUri}}`,
 });

@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useTranslation } from "@/hooks/use-translation";
 import { Cloud, CloudRain, Sun, CloudSun, type LucideIcon } from "lucide-react";
-import { useRef, MouseEvent } from "react";
+import { useRef, MouseEvent, useState, useEffect } from "react";
+import type { Location } from "@/hooks/use-location";
 
 
 type WeatherData = {
@@ -19,25 +20,67 @@ type WeatherData = {
   }[];
 };
 
-const mockWeatherData: WeatherData = {
-  city: "Nashik",
-  temperature: 28,
-  condition: "Partly Cloudy",
-  icon: CloudSun,
-  forecast: [
-    { time: "3 PM", temperature: 29, icon: Sun },
-    { time: "6 PM", temperature: 26, icon: Cloud },
-    { time: "9 PM", temperature: 24, icon: Cloud },
-    { time: "12 AM", temperature: 22, icon: CloudRain },
-  ],
+const allWeatherData: { [key: string]: WeatherData } = {
+  default: {
+    city: "Nashik",
+    temperature: 28,
+    condition: "Partly Cloudy",
+    icon: CloudSun,
+    forecast: [
+      { time: "3 PM", temperature: 29, icon: Sun },
+      { time: "6 PM", temperature: 26, icon: Cloud },
+      { time: "9 PM", temperature: 24, icon: Cloud },
+      { time: "12 AM", temperature: 22, icon: CloudRain },
+    ],
+  },
+  "Pune": {
+    city: "Pune",
+    temperature: 31,
+    condition: "Sunny",
+    icon: Sun,
+    forecast: [
+      { time: "3 PM", temperature: 32, icon: Sun },
+      { time: "6 PM", temperature: 29, icon: CloudSun },
+      { time: "9 PM", temperature: 26, icon: Cloud },
+      { time: "12 AM", temperature: 24, icon: Cloud },
+    ],
+  },
+  "Ludhiana": {
+    city: "Ludhiana",
+    temperature: 34,
+    condition: "Hot",
+    icon: Sun,
+    forecast: [
+      { time: "3 PM", temperature: 35, icon: Sun },
+      { time: "6 PM", temperature: 32, icon: Sun },
+      { time: "9 PM", temperature: 29, icon: CloudSun },
+      { time: "12 AM", temperature: 27, icon: Cloud },
+    ],
+  },
 };
+
 
 const WeatherIcon = ({ icon: Icon, ...props }: { icon: LucideIcon, className?: string }) => <Icon {...props} />;
 
-export default function WeatherCard() {
+interface WeatherCardProps {
+  location: Location | null;
+}
+
+export default function WeatherCard({ location }: WeatherCardProps) {
   const { t } = useTranslation();
-  const { city, temperature, condition, icon: CurrentIcon, forecast } = mockWeatherData;
+  const [weatherData, setWeatherData] = useState<WeatherData>(allWeatherData.default);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const districtKey = location?.district || "default";
+    const newWeatherData = allWeatherData[districtKey] || {
+      ...allWeatherData.default,
+      city: location?.district || allWeatherData.default.city
+    };
+    setWeatherData(newWeatherData);
+  }, [location]);
+
+  const { city, temperature, condition, icon: CurrentIcon, forecast } = weatherData;
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
@@ -61,6 +104,7 @@ export default function WeatherCard() {
 
   return (
     <div 
+      id="weather"
       className="perspective-container"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}

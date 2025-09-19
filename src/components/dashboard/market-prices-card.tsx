@@ -24,11 +24,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTranslation } from "@/hooks/use-translation";
-import { useState, useRef, MouseEvent } from "react";
+import { useState, useRef, MouseEvent, useEffect } from "react";
 import type { MarketData } from "@/types";
+import type { Location } from "@/hooks/use-location";
 
 
-const mockMarketData: MarketData[] = [
+const allMarketData: { [key: string]: MarketData[] } = {
+  "default": [
     {
         crop: "Tomato",
         prices: [
@@ -36,39 +38,58 @@ const mockMarketData: MarketData[] = [
             { mandi: "Pune", price: 2300 },
             { mandi: "Nagpur", price: 2200 },
         ],
-        trend: [
-            { month: "Jan", price: 2100 },
-            { month: "Feb", price: 2250 },
-            { month: "Mar", price: 2300 },
-            { month: "Apr", price: 2400 },
-            { month: "May", price: 2550 },
-            { month: "Jun", price: 2500 },
-        ],
+        trend: [ { month: "Jan", price: 2100 }, { month: "Feb", price: 2250 }, { month: "Mar", price: 2300 }, { month: "Apr", price: 2400 }, { month: "May", price: 2550 }, { month: "Jun", price: 2500 }, ],
     },
     {
         crop: "Onion",
-        prices: [
-            { mandi: "Lasalgaon", price: 1800 },
-            { mandi: "Mumbai", price: 2000 },
-            { mandi: "Delhi", price: 1900 },
-        ],
-        trend: [
-            { month: "Jan", price: 1500 },
-            { month: "Feb", price: 1600 },
-            { month: "Mar", price: 1750 },
-            { month: "Apr", price: 1850 },
-            { month: "May", price: 1900 },
-            { month: "Jun", price: 1800 },
-        ],
+        prices: [ { mandi: "Lasalgaon", price: 1800 }, { mandi: "Mumbai", price: 2000 }, { mandi: "Delhi", price: 1900 }, ],
+        trend: [ { month: "Jan", price: 1500 }, { month: "Feb", price: 1600 }, { month: "Mar", price: 1750 }, { month: "Apr", price: 1850 }, { month: "May", price: 1900 }, { month: "Jun", price: 1800 }, ],
     },
-];
+  ],
+  "Pune": [
+    {
+        crop: "Grapes",
+        prices: [ { mandi: "Pune", price: 6000 }, { mandi: "Mumbai", price: 6200 }, { mandi: "Nashik", price: 5800 }, ],
+        trend: [ { month: "Jan", price: 5500 }, { month: "Feb", price: 5700 }, { month: "Mar", price: 6000 }, { month: "Apr", price: 6100 }, { month: "May", price: 5900 }, { month: "Jun", price: 6000 }, ],
+    },
+    {
+        crop: "Sugarcane",
+        prices: [ { mandi: "Kolhapur", price: 3200 }, { mandi: "Pune", price: 3100 }, { mandi: "Satara", price: 3000 }, ],
+        trend: [ { month: "Jan", price: 2900 }, { month: "Feb", price: 3000 }, { month: "Mar", price: 3150 }, { month: "Apr", price: 3200 }, { month: "May", price: 3100 }, { month: "Jun", price: 3200 }, ],
+    },
+  ],
+  "Ludhiana": [
+    {
+        crop: "Wheat",
+        prices: [ { mandi: "Ludhiana", price: 2100 }, { mandi: "Moga", price: 2050 }, { mandi: "Jalandhar", price: 2080 }, ],
+        trend: [ { month: "Jan", price: 1900 }, { month: "Feb", price: 1950 }, { month: "Mar", price: 2000 }, { month: "Apr", price: 2100 }, { month: "May", price: 2150 }, { month: "Jun", price: 2100 }, ],
+    },
+    {
+        crop: "Rice",
+        prices: [ { mandi: "Amritsar", price: 3500 }, { mandi: "Ludhiana", price: 3600 }, { mandi: "Patiala", price: 3400 }, ],
+        trend: [ { month: "Jan", price: 3200 }, { month: "Feb", price: 3300 }, { month: "Mar", price: 3450 }, { month: "Apr", price: 3550 }, { month: "May", price: 3600 }, { month: "Jun", price: 3500 }, ],
+    },
+  ]
+};
 
-export default function MarketPricesCard() {
+interface MarketPricesCardProps {
+  location: Location | null;
+}
+
+export default function MarketPricesCard({ location }: MarketPricesCardProps) {
   const { t } = useTranslation();
-  const [selectedCrop, setSelectedCrop] = useState<string>(mockMarketData[0].crop);
+  const [marketData, setMarketData] = useState<MarketData[]>(allMarketData.default);
+  const [selectedCrop, setSelectedCrop] = useState<string>(marketData[0].crop);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const data = mockMarketData.find(d => d.crop === selectedCrop);
+  useEffect(() => {
+    const districtKey = location?.district || "default";
+    const newMarketData = allMarketData[districtKey] || allMarketData.default;
+    setMarketData(newMarketData);
+    setSelectedCrop(newMarketData[0].crop);
+  }, [location]);
+
+  const data = marketData.find(d => d.crop === selectedCrop);
   
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     if (!containerRef.current) return;
@@ -91,6 +112,7 @@ export default function MarketPricesCard() {
 
   return (
     <div 
+      id="market-prices"
       className="perspective-container lg:col-span-2"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -105,7 +127,7 @@ export default function MarketPricesCard() {
                       <SelectValue placeholder={t('selectCrop')} />
                   </SelectTrigger>
                   <SelectContent>
-                      {mockMarketData.map(d => (
+                      {marketData.map(d => (
                           <SelectItem key={d.crop} value={d.crop}>{d.crop}</SelectItem>
                       ))}
                   </SelectContent>
