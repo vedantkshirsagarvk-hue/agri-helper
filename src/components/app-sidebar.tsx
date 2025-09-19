@@ -17,6 +17,7 @@ import {
   LineChart,
   CloudSun,
   Settings,
+  ShoppingCart,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
@@ -28,6 +29,7 @@ const navItems = [
   { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
   { href: "#weather", icon: CloudSun, label: "weather" },
+  { href: "/store", icon: ShoppingCart, label: "store" },
 ];
 
 export default function AppSidebar() {

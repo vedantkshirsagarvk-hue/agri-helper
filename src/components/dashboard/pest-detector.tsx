@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -12,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Loader2, ScanEye, Upload, AlertCircle, Sparkles, Wand2, Leaf, Sprout } from "lucide-react";
+import { Loader2, ScanEye, Upload, AlertCircle, Sparkles, Wand2, Leaf, Sprout, ShoppingCart } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDropzone } from "react-dropzone";
 import { detectPestDiseaseAndRemedy } from "@/ai/flows/pest-disease-detection-and-remedy";
@@ -31,6 +32,7 @@ type Result = {
 
 export default function PestDetector({ open, onOpenChange }: PestDetectorProps) {
   const { t } = useTranslation();
+  const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [result, setResult] = useState<Result | null>(null);
@@ -89,6 +91,15 @@ export default function PestDetector({ open, onOpenChange }: PestDetectorProps) 
       setIsLoading(false);
     }
   };
+
+  const handleShopProducts = () => {
+    if (!result) return;
+    const recommendedProducts = result.remedy.split(',').map(r => r.trim().toLowerCase());
+    const query = new URLSearchParams({ recommended: recommendedProducts.join(',') }).toString();
+    router.push(`/store?${query}`);
+    handleOpenChange(false);
+  };
+
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -200,7 +211,13 @@ export default function PestDetector({ open, onOpenChange }: PestDetectorProps) 
         </div>
         <div className="flex justify-end gap-2">
             {result && (
+              <>
                 <Button variant="outline" onClick={resetState}>{t('diagnoseAnother')}</Button>
+                <Button onClick={handleShopProducts}>
+                    <ShoppingCart className="mr-2 h-4 w-4" />
+                    {t('shopProducts')}
+                </Button>
+              </>
             )}
         </div>
       </DialogContent>

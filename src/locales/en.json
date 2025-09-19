@@ -31,6 +31,8 @@
   "plantType": "Plant Type",
   "soilType": "Soil Type",
   "diagnoseAnother": "Diagnose Another",
-  "autoDetectLocation": "Auto-Detect My Location"
+  "autoDetectLocation": "Auto-Detect My Location",
+  "store": "Store",
+  "shopProducts": "Shop Suggested Products"
 }
     

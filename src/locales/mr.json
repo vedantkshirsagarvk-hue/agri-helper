@@ -31,6 +31,8 @@
   "plantType": "वनस्पतीचा प्रकार",
   "soilType": "मातीचा प्रकार",
   "diagnoseAnother": "दुसरे निदान करा",
-  "autoDetectLocation": "माझे स्थान स्वयंचलितपणे शोधा"
+  "autoDetectLocation": "माझे स्थान स्वयंचलितपणे शोधा",
+  "store": "दुकान",
+  "shopProducts": "सुचवलेली उत्पादने खरेदी करा"
 }
     

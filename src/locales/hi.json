@@ -31,6 +31,8 @@
   "plantType": "पौधे का प्रकार",
   "soilType": "मिट्टी का प्रकार",
   "diagnoseAnother": "दूसरा निदान करें",
-  "autoDetectLocation": "मेरा स्थान स्वतः पता करें"
+  "autoDetectLocation": "मेरा स्थान स्वतः पता करें",
+  "store": "दुकान",
+  "shopProducts": "सुझाए गए उत्पाद खरीदें"
 }
     
