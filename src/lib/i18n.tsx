@@ -4,9 +4,19 @@ import React, { createContext, useState, useEffect, useCallback } from "react";
 import en from "@/locales/en.json";
 import hi from "@/locales/hi.json";
 import mr from "@/locales/mr.json";
+import es from "@/locales/es.json";
+import fr from "@/locales/fr.json";
 
 type Translations = typeof en;
-type Language = "en" | "hi" | "mr";
+export type Language = "en" | "hi" | "mr" | "es" | "fr";
+
+export const languages: { code: Language; name: string }[] = [
+    { code: 'en', name: 'English' },
+    { code: 'hi', name: 'हिन्दी' }, // Hindi
+    { code: 'mr', name: 'मराठी' }, // Marathi
+    { code: 'es', name: 'Español' }, // Spanish
+    { code: 'fr', name: 'Français' }, // French
+];
 
 interface TranslationContextType {
   language: Language;
@@ -16,20 +26,20 @@ interface TranslationContextType {
 
 export const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
-const translations: Record<Language, Translations> = { en, hi, mr };
+const translations: Record<Language, Translations> = { en, hi, mr, es, fr };
 
 export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>("en");
 
   useEffect(() => {
-    const browserLang = navigator.language.split("-")[0];
-    if (browserLang === "hi" || browserLang === "mr") {
+    const browserLang = navigator.language.split("-")[0] as Language;
+    if (languages.some(l => l.code === browserLang)) {
       setLanguage(browserLang);
     }
   }, []);
 
   const t = useCallback((key: keyof Translations, fallback?: string): string => {
-      return translations[language][key] || fallback || key;
+      return translations[language]?.[key] || fallback || key;
     },
     [language]
   );
