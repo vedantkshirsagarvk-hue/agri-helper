@@ -1,121 +1,172 @@
 
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useLocation } from '@/hooks/use-location';
+import { useTranslation } from '@/hooks/use-translation';
+import { reverseGeocode } from '@/ai/flows/reverse-geocode-flow';
+import { MapPin, Loader2 } from 'lucide-react';
+import allLocations from '@/lib/india-locations.json';
 
-/**
- * Simple Header component with a location modal.
- * Drop this file into src/components/header.tsx and import/use <Header /> in your app.
- *
- * Uses conditional rendering for the modal (no external Dialog lib) to avoid parser issues.
- */
+type State = {
+  name: string;
+  districts: string[];
+};
 
 export default function Header(): JSX.Element {
+  const { t } = useTranslation();
+  const { location, setLocation } = useLocation();
   const [isLocationModalOpen, setIsLocationModalOpen] = useState<boolean>(false);
-  const [location, setLocation] = useState<string>("");
+  const [isDetecting, setIsDetecting] = useState<boolean>(false);
 
-  // load saved location only on client
+  const [states] = useState<State[]>(allLocations.states);
+  const [selectedState, setSelectedState] = useState<string | null>(null);
+  const [districts, setDistricts] = useState<string[]>([]);
+  const [selectedDistrict, setSelectedDistrict] = useState<string | null>(null);
+
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("farm_location");
-      if (saved) setLocation(saved);
-    } catch {
-      // ignore when localStorage isn't available (SSR)
-    }
-  }, []);
-
-  /**
-   * Original logic in your snippet:
-   * if (location || !isOpen) { setIsLocationModalOpen(isOpen) }
-   *
-   * This helper follows that same rule: allow closing always, opening allowed too.
-   */
-  function handleOpenChange(isOpen: boolean) {
-    if (location || !isOpen) {
-      setIsLocationModalOpen(isOpen);
+    if (selectedState) {
+      const stateData = states.find((s) => s.name === selectedState);
+      setDistricts(stateData ? stateData.districts : []);
+      setSelectedDistrict(null);
     } else {
-      // If you want to block opening when no location exists,
-      // keep this branch empty. For now we'll open so user can set location.
-      setIsLocationModalOpen(isOpen);
+      setDistricts([]);
     }
-  }
+  }, [selectedState, states]);
+  
+  useEffect(() => {
+    if(location) {
+      setSelectedState(location.state);
+      setSelectedDistrict(location.district);
+    }
+  }, [location]);
 
-  function saveLocationAndClose() {
-    try {
-      localStorage.setItem("farm_location", location);
-    } catch {
-      // ignore localStorage errors
+  const handleOpenChange = (isOpen: boolean) => {
+    if (!isOpen) {
+        if(location) {
+            setSelectedState(location.state);
+            setSelectedDistrict(location.district);
+        } else {
+            setSelectedState(null);
+            setSelectedDistrict(null);
+        }
     }
-    setIsLocationModalOpen(false);
-  }
+    setIsLocationModalOpen(isOpen);
+  };
+  
+  const handleDetectLocation = () => {
+    setIsDetecting(true);
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          try {
+            const { latitude, longitude } = position.coords;
+            const result = await reverseGeocode({ latitude, longitude });
+            setLocation(result);
+            setIsLocationModalOpen(false);
+          } catch (error) {
+            console.error("Error reverse geocoding:", error);
+          } finally {
+            setIsDetecting(false);
+          }
+        },
+        (error) => {
+          console.error("Error getting location:", error);
+          setIsDetecting(false);
+        }
+      );
+    } else {
+      setIsDetecting(false);
+    }
+  };
+
+
+  const handleSave = () => {
+    if (selectedState && selectedDistrict) {
+      setLocation({ state: selectedState, district: selectedDistrict });
+      setIsLocationModalOpen(false);
+    }
+  };
 
   return (
-    <header className="w-full bg-white shadow-sm">
-      <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white font-bold">
-            SA
-          </div>
-          <h1 className="text-lg font-semibold">Smart Agri Advisor</h1>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="text-sm text-gray-600">Location: {location || "Not set"}</div>
-          <button
-            onClick={() => handleOpenChange(true)}
-            className="px-3 py-1 rounded-md bg-green-600 text-white hover:bg-green-700"
-          >
-            Set Location
-          </button>
-        </div>
+    <header className="flex h-16 shrink-0 items-center justify-between border-b px-4 md:px-6">
+       <div />
+       <div className="flex items-center gap-4">
+        <span className="text-sm text-muted-foreground">
+          {location ? `${location.district}, ${location.state}` : t('selectLocation')}
+        </span>
+        <Button
+          variant="outline"
+          onClick={() => handleOpenChange(true)}
+        >
+          <MapPin className="mr-2 h-4 w-4" />
+          {location ? "Change Location" : "Set Location"}
+        </Button>
       </div>
 
-      {/* Simple modal (conditionally rendered). Accessible attributes included. */}
-      {isLocationModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="location-modal-title"
-        >
-          {/* overlay */}
-          <div
-            onClick={() => handleOpenChange(false)}
-            className="absolute inset-0 bg-black/40"
-          />
-
-          {/* modal content */}
-          <div className="relative z-10 w-full max-w-md mx-4 bg-white rounded-lg shadow-lg p-6">
-            <h2 id="location-modal-title" className="text-xl font-semibold mb-3">
-              Set your location
-            </h2>
-
-            <label className="block text-sm text-gray-700 mb-1">Village / City / PIN code</label>
-            <input
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="e.g. Taluka, Village or PIN code"
-              className="w-full border rounded-md px-3 py-2 mb-4"
-            />
-
-            <div className="flex justify-end gap-2">
-              <button
-                onClick={() => handleOpenChange(false)}
-                className="px-3 py-1 rounded-md border"
-              >
-                Cancel
-              </button>
-
-              <button
-                onClick={saveLocationAndClose}
-                className="px-4 py-1 rounded-md bg-green-600 text-white"
-              >
-                Save
-              </button>
+      <Dialog open={isLocationModalOpen} onOpenChange={handleOpenChange}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('selectLocation')}</DialogTitle>
+            <DialogDescription>{t('selectLocationDescription')}</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+                <Select value={selectedState || ''} onValueChange={setSelectedState}>
+                    <SelectTrigger>
+                        <SelectValue placeholder={t('selectState')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                        {states.map(s => <SelectItem key={s.name} value={s.name}>{s.name}</SelectItem>)}
+                    </SelectContent>
+                </Select>
             </div>
+            {selectedState && (
+                 <div className="space-y-2">
+                    <Select value={selectedDistrict || ''} onValueChange={setSelectedDistrict} disabled={!selectedState}>
+                        <SelectTrigger>
+                            <SelectValue placeholder={t('selectDistrict')} />
+                        </SelectTrigger>
+                        <SelectContent>
+                             {districts.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
+                        </SelectContent>
+                    </Select>
+                </div>
+            )}
           </div>
-        </div>
-      )}
+          <DialogFooter className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <Button variant="secondary" onClick={handleDetectLocation} disabled={isDetecting}>
+              {isDetecting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Detecting...
+                </>
+              ) : (
+                t('autoDetectLocation')
+              )}
+            </Button>
+            <Button onClick={handleSave} disabled={!selectedDistrict || !selectedState}>
+              {t('save')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </header>
   );
 }
