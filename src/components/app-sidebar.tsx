@@ -60,11 +60,8 @@ export default function AppSidebar() {
       </SidebarHeader>
       <SidebarContent className="p-4">
         <SidebarMenu>
-          {navItems.map((item, index) => (
-            <SidebarMenuItem key={item.label} 
-              style={{ animationDelay: `${index * 100}ms` }} 
-              className="animate-fade-in-down opacity-0"
-            >
+          {navItems.map((item) => (
+            <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 href={item.href}
                 onClick={item.action ? () => handleAction(item.action) : (item.href && item.href.startsWith('#')) ? (e: any) => handleScroll(e, item.href!) : undefined}
