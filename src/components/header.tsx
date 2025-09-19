@@ -31,7 +31,6 @@ import { MapPin, User, LogOut, Languages, LocateFixed, Loader2 } from "lucide-re
 import { useTranslation } from "@/hooks/use-translation";
 import { useLocation } from "@/hooks/use-location";
 import locationData from "@/lib/india-locations.json";
-import { reverseGeocode } from "@/ai/flows/reverse-geocode-flow";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Header() {
@@ -90,20 +89,35 @@ export default function Header() {
       async (position) => {
         try {
           const { latitude, longitude } = position.coords;
-          const result = await reverseGeocode({ latitude, longitude });
+          const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}&accept-language=en`
+          );
+          const data = await response.json();
           
-          const foundState = locationData.states.find(s => s.name.toLowerCase() === result.state.toLowerCase());
-          if (foundState) {
-            const foundDistrict = foundState.districts.find(d => d.toLowerCase() === result.district.toLowerCase());
-            if (foundDistrict) {
-              setLocation({ state: foundState.name, district: foundDistrict });
-              setIsLocationModalOpen(false);
+          if (data.address && data.address.country_code === 'in') {
+            const detectedState = data.address.state;
+            const detectedDistrict = data.address.state_district || data.address.county;
+
+            const foundState = locationData.states.find(s => s.name.toLowerCase() === detectedState.toLowerCase());
+
+            if (foundState) {
+              const districtName = detectedDistrict.replace(/ district/i, '').trim();
+              const foundDistrict = foundState.districts.find(d => d.toLowerCase() === districtName.toLowerCase());
+
+              if (foundDistrict) {
+                setLocation({ state: foundState.name, district: foundDistrict });
+                setIsLocationModalOpen(false);
+                toast({ title: "Location detected successfully!" });
+              } else {
+                toast({ variant: "destructive", title: `Could not find a matching district for "${districtName}".`});
+              }
             } else {
-              toast({ variant: "destructive", title: "Could not find a matching district for your location."});
+              toast({ variant: "destructive", title: `Could not find a matching state for "${detectedState}".`});
             }
           } else {
-            toast({ variant: "destructive", title: "Could not find a matching state for your location."});
+            toast({ variant: "destructive", title: "Could not determine a location in India."});
           }
+
         } catch (error) {
           console.error("Reverse geocoding error:", error);
           toast({ variant: "destructive", title: "Failed to determine your location." });
