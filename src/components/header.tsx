@@ -57,21 +57,46 @@ export default function Header() {
   const handleAutoSelect = () => {
     setIsLocating(true);
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        // In a real app, you'd use a reverse geocoding API here.
-        // For this demo, we'll simulate it and pick a location.
-        setTimeout(() => {
-            const mockLocation = { state: "Maharashtra", district: "Pune" };
-            setLocation(mockLocation);
-            setSelectedState(mockLocation.state);
-            setSelectedDistrict(mockLocation.district);
+      async (position) => {
+        try {
+          const { latitude, longitude } = position.coords;
+          const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+          const data = await response.json();
+
+          if (data && data.address) {
+            const state = data.address.state;
+            const district = data.address.state_district || data.address.county || data.address.city;
+
+             // Normalize district name
+            const normalizedDistrict = district.replace(/ district$/i, '').trim();
+
+            const stateExists = locationData.states.find(s => s.name === state);
+            if (stateExists && stateExists.districts.includes(normalizedDistrict)) {
+              const newLocation = { state, district: normalizedDistrict };
+              setLocation(newLocation);
+              setSelectedState(newLocation.state);
+              setSelectedDistrict(newLocation.district);
+              toast({
+                title: t('locationSet'),
+                description: `${newLocation.district}, ${newLocation.state}`,
+              });
+            } else {
+               throw new Error("Location not supported");
+            }
+          } else {
+            throw new Error("Could not geocode location");
+          }
+        } catch (error) {
+           console.error("Geolocation error:", error);
+            toast({
+              variant: "destructive",
+              title: t('locationError'),
+              description: t('locationErrorDescription'),
+            });
+        } finally {
             setIsLocating(false);
             setIsLocationModalOpen(false);
-            toast({
-              title: t('locationSet'),
-              description: `${mockLocation.district}, ${mockLocation.state}`,
-            });
-        }, 1000);
+        }
       },
       (error) => {
         console.error("Geolocation error:", error);
@@ -84,7 +109,7 @@ export default function Header() {
       },
       { timeout: 10000 }
     );
-  }
+  };
 
   const districts = selectedState
     ? locationData.states.find((s) => s.name === selectedState)?.districts || []
@@ -203,7 +228,7 @@ export default function Header() {
               <Select onValueChange={setSelectedDistrict} value={selectedDistrict} disabled={!selectedState}>
                 <SelectTrigger>
                   <SelectValue placeholder={t('selectDistrict')} />
-                </SelectTrigger>
+                </Trigger>
                 <SelectContent>
                   {districts.map((district) => (
                     <SelectItem key={district} value={district}>
