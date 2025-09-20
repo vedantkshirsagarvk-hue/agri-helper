@@ -20,6 +20,7 @@ import {
   Settings,
   Moon,
   Sun,
+  ShoppingBag,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
@@ -29,6 +30,7 @@ import * as React from "react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "dashboard" },
+  { href: "/store", icon: ShoppingBag, label: "store" },
   { action: "openChatbot", icon: Bot, label: "chatbot" },
   { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
@@ -117,6 +119,15 @@ export default function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-2 border-t">
         <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton
+                    tooltip={{ children: 'Settings', side: 'right' }}
+                    className="justify-start"
+                >
+                    <Settings />
+                    <span className="group-data-[collapsible=icon]:hidden">Settings</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
           <ThemeToggle />
         </SidebarMenu>
       </SidebarFooter>
