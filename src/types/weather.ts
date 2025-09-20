@@ -1,7 +1,9 @@
 import { z } from 'zod';
 
 export const GetLiveWeatherInputSchema = z.object({
-  location: z.string().describe('The city and state for which to get the weather, e.g., "Pune, Maharashtra".'),
+  location: z.string().optional().describe('The city and state, e.g., "Pune, Maharashtra".'),
+  latitude: z.number().optional().describe('The latitude.'),
+  longitude: z.number().optional().describe('The longitude.'),
 });
 export type GetLiveWeatherInput = z.infer<typeof GetLiveWeatherInputSchema>;
 

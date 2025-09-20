@@ -1,10 +1,13 @@
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
+import { reverseGeocode } from '@/ai/flows/reverse-geocode-flow';
 
 export interface Location {
   state: string;
   district: string;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 interface LocationContextType {
@@ -39,7 +42,7 @@ export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) 
       if (item) {
         setLocation(JSON.parse(item));
       }
-    } catch (error) {
+    } catch (error)
       console.error("Failed to parse location from localStorage", error);
     }
   }, []);
@@ -54,14 +57,15 @@ export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) 
       }
     }
   };
-
-  const contextValue = {
+  
+  const value = {
     location: isMounted ? location : null,
-    setLocation: handleSetLocation
+    setLocation: handleSetLocation,
   };
 
+
   return (
-    <LocationContext.Provider value={contextValue}>
+    <LocationContext.Provider value={value}>
       {children}
     </LocationContext.Provider>
   );

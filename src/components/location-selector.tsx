@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -78,7 +77,7 @@ export function LocationSelector() {
           try {
             const { latitude, longitude } = position.coords;
             const result = await reverseGeocode({ latitude, longitude });
-            setLocation(result);
+            setLocation({ ...result, latitude, longitude });
             setIsLocationModalOpen(false);
           } catch (error) {
             console.error("Error reverse geocoding:", error);
@@ -99,7 +98,7 @@ export function LocationSelector() {
 
   const handleSave = () => {
     if (selectedState && selectedDistrict) {
-      setLocation({ state: selectedState, district: selectedDistrict });
+      setLocation({ state: selectedState, district: selectedDistrict, latitude: null, longitude: null });
       setIsLocationModalOpen(false);
     }
   };
@@ -139,7 +138,7 @@ export function LocationSelector() {
                     <Select value={selectedDistrict || ''} onValueChange={setSelectedDistrict} disabled={!selectedState}>
                         <SelectTrigger>
                             <SelectValue placeholder={t('selectDistrict')} />
-                        </SelectTrigger>
+                        </Trigger>
                         <SelectContent>
                              {districts.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
                         </SelectContent>

@@ -39,7 +39,11 @@ export default function WeatherCard({ location }: WeatherCardProps) {
       setIsLoading(true);
       setWeatherData(null);
       try {
-        const data = await getLiveWeather({ location: `${location.district}, ${location.state}` });
+        const input = location.latitude && location.longitude 
+          ? { latitude: location.latitude, longitude: location.longitude }
+          : { location: `${location.district}, ${location.state}` };
+          
+        const data = await getLiveWeather(input);
         setWeatherData(data);
       } catch (error) {
         console.error("Failed to fetch live weather:", error);
