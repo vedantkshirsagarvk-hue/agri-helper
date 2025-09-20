@@ -78,6 +78,23 @@ const allMarketData: { [key: string]: MarketData[] } = {
         trend: [ { month: "Jan", price: 2000 }, { month: "Feb", price: 2150 }, { month: "Mar", price: 2200 }, { month: "Apr", price: 2300 }, { month: "May", price: 2450 }, { month: "Jun", price: 2400 }, ],
     },
   ],
+  "Nagpur": [
+     {
+        crop: "Oranges",
+        prices: [ { mandi: "Nagpur", price: 4000 }, { mandi: "Mumbai", price: 4200 }, { mandi: "Amravati", price: 3800 }, ],
+        trend: [ { month: "Jan", price: 3500 }, { month: "Feb", price: 3700 }, { month: "Mar", price: 4000 }, { month: "Apr", price: 4100 }, { month: "May", price: 3900 }, { month: "Jun", price: 4000 }, ],
+    },
+    {
+        crop: "Soybean",
+        prices: [ { mandi: "Nagpur", price: 4600 }, { mandi: "Akola", price: 4550 }, { mandi: "Wardha", price: 4500 }, ],
+        trend: [ { month: "Jan", price: 4200 }, { month: "Feb", price: 4300 }, { month: "Mar", price: 4400 }, { month: "Apr", price: 4550 }, { month: "May", price: 4500 }, { month: "Jun", price: 4600 }, ],
+    },
+    {
+        crop: "Cotton",
+        prices: [ { mandi: "Nagpur", price: 7300 }, { mandi: "Yavatmal", price: 7250 }, { mandi: "Amravati", price: 7100 }, ],
+        trend: [ { month: "Jan", price: 6800 }, { month: "Feb", price: 6900 }, { month: "Mar", price: 7000 }, { month: "Apr", price: 7150 }, { month: "May", price: 7250 }, { month: "Jun", price: 7200 }, ],
+    },
+  ],
   "Ludhiana": [
     {
         crop: "Wheat",
@@ -95,10 +112,44 @@ const allMarketData: { [key: string]: MarketData[] } = {
         trend: [ { month: "Jan", price: 1700 }, { month: "Feb", price: 1750 }, { month: "Mar", price: 1800 }, { month: "Apr", price: 1880 }, { month: "May", price: 1920 }, { month: "Jun", price: 1900 }, ],
     },
     {
-        crop: "Cotton",
-        prices: [ { mandi: "Bathinda", price: 7000 }, { mandi: "Mansa", price: 6900 }, { mandi: "Ludhiana", price: 7100 }, ],
-        trend: [ { month: "Jan", price: 6500 }, { month: "Feb", price: 6600 }, { month: "Mar", price: 6800 }, { month: "Apr", price: 6950 }, { month: "May", price: 7050 }, { month: "Jun", price: 7000 }, ],
+        crop: "Potato",
+        prices: [ { mandi: "Jalandhar", price: 1200 }, { mandi: "Ludhiana", price: 1250 }, { mandi: "Hoshiarpur", price: 1150 }, ],
+        trend: [ { month: "Jan", price: 1000 }, { month: "Feb", price: 1050 }, { month: "Mar", price: 1100 }, { month: "Apr", price: 1200 }, { month: "May", price: 1250 }, { month: "Jun", price: 1200 }, ],
+    }
+  ],
+  "Bengaluru Urban": [
+    {
+      crop: "Ragi",
+      prices: [ { mandi: "Bengaluru", price: 2800 }, { mandi: "Mysuru", price: 2700 }, { mandi: "Kolar", price: 2750 } ],
+      trend: [ { month: "Jan", price: 2500 }, { month: "Feb", price: 2600 }, { month: "Mar", price: 2700 }, { month: "Apr", price: 2800 }, { month: "May", price: 2850 }, { month: "Jun", price: 2800 } ],
     },
+    {
+      crop: "Tomato",
+      prices: [ { mandi: "Kolar", price: 2200 }, { mandi: "Bengaluru", price: 2400 }, { mandi: "Chikkaballapur", price: 2100 } ],
+      trend: [ { month: "Jan", price: 1800 }, { month: "Feb", price: 1950 }, { month: "Mar", price: 2100 }, { month: "Apr", price: 2250 }, { month: "May", price: 2400 }, { month: "Jun", "price": 2300 } ],
+    },
+    {
+      crop: "Silk Cocoon",
+      prices: [ { mandi: "Ramanagara", price: 650 }, { mandi: "Kolar", price: 640 }, { mandi: "Bengaluru", price: 660 } ],
+      trend: [ { month: "Jan", price: 600 }, { month: "Feb", price: 620 }, { month: "Mar", price: 630 }, { month: "Apr", price: 650 }, { month: "May", price: 660 }, { month: "Jun", price: 650 } ],
+    }
+  ],
+   "Lucknow": [
+    {
+      crop: "Wheat",
+      prices: [ { mandi: "Lucknow", price: 2050 }, { mandi: "Kanpur", price: 2000 }, { mandi: "Barabanki", price: 2020 } ],
+      trend: [ { month: "Jan", price: 1850 }, { month: "Feb", price: 1900 }, { month: "Mar", price: 1950 }, { month: "Apr", price: 2050 }, { month: "May", price: 2100 }, { month: "Jun", price: 2050 } ],
+    },
+    {
+      crop: "Sugarcane",
+      prices: [ { mandi: "Meerut", price: 3400 }, { mandi: "Lucknow", price: 3350 }, { mandi: "Sitapur", price: 3300 } ],
+      trend: [ { month: "Jan", price: 3100 }, { month: "Feb", price: 3200 }, { month: "Mar", price: 3300 }, { month: "Apr", price: 3400 }, { month: "May", price: 3350 }, { month: "Jun", price: 3400 } ],
+    },
+    {
+      crop: "Mango",
+      prices: [ { mandi: "Lucknow", price: 5000 }, { mandi: "Saharanpur", price: 4800 }, { mandi: "Malihabad", price: 5200 } ],
+      trend: [ { month: "May", price: 4500 }, { month: "Jun", price: 5000 }, { month: "Jul", price: 4800 } ],
+    }
   ]
 };
 
@@ -116,7 +167,9 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
     const districtKey = location?.district || "default";
     const newMarketData = allMarketData[districtKey] || allMarketData.default;
     setMarketData(newMarketData);
-    setSelectedCrop(newMarketData[0].crop);
+    if (newMarketData.length > 0) {
+      setSelectedCrop(newMarketData[0].crop);
+    }
   }, [location]);
 
   const data = marketData.find(d => d.crop === selectedCrop);
