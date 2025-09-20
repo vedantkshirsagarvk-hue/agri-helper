@@ -99,7 +99,7 @@ function StorePageContent() {
                   <CardContent className="flex flex-col flex-grow">
                     <p className="text-sm text-muted-foreground mb-4 flex-grow">{product.description}</p>
                     <div className="flex justify-between items-center">
-                      <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString("en-IN")}</p>
+                      <p className="text-xl font-bold text-primary">₹{product.price.toLocaleString('en-IN')}</p>
                        <Button>
                         <ShoppingCart className="mr-2 h-4 w-4"/>
                         Add to Cart
