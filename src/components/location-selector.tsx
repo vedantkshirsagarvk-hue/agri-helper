@@ -108,10 +108,7 @@ export function LocationSelector() {
       <span className="text-sm text-muted-foreground hidden sm:inline">
         {location ? `${location.district}, ${location.state}` : t('selectLocation')}
       </span>
-      <Button
-        variant="outline"
-        onClick={() => handleOpenChange(true)}
-      >
+      <Button variant="outline" onClick={() => handleOpenChange(true)}>
         <MapPin className="mr-2 h-4 w-4" />
         {location ? "Change Location" : "Set Location"}
       </Button>

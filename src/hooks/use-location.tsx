@@ -42,7 +42,7 @@ export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) 
       if (item) {
         setLocation(JSON.parse(item));
       }
-    } catch (error)
+    } catch (error) {
       console.error("Failed to parse location from localStorage", error);
     }
   }, []);
