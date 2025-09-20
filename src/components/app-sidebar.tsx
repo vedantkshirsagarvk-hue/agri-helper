@@ -18,11 +18,14 @@ import {
   LineChart,
   CloudSun,
   Settings,
+  Moon,
+  Sun,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDashboardActions } from "@/hooks/use-dashboard-actions";
-import { cn } from "@/lib/utils";
+import { useTheme } from "next-themes";
+import * as React from "react";
 
 const navItems = [
   { href: "/", icon: LayoutDashboard, label: "dashboard" },
@@ -31,6 +34,39 @@ const navItems = [
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
   { href: "#weather", icon: CloudSun, label: "weather" },
 ];
+
+function ThemeToggle() {
+    const { theme, setTheme } = useTheme();
+    const [isClient, setIsClient] = React.useState(false);
+
+    React.useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    const toggleTheme = () => {
+        setTheme(theme === "dark" ? "light" : "dark");
+    };
+    
+    if (!isClient) {
+        return null;
+    }
+
+    return (
+        <SidebarMenuItem>
+            <SidebarMenuButton 
+                onClick={toggleTheme} 
+                tooltip={{ children: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', side: 'right' }} 
+                className="justify-start"
+            >
+                {theme === 'dark' ? <Sun /> : <Moon />}
+                <span className="group-data-[collapsible=icon]:hidden">
+                    {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                </span>
+            </SidebarMenuButton>
+        </SidebarMenuItem>
+    );
+}
+
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -81,12 +117,7 @@ export default function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-2 border-t">
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton href="#" tooltip={{ children: t('settings'), side: 'right' }} className="justify-start">
-              <Settings />
-              <span className="group-data-[collapsible=icon]:hidden">{t('settings')}</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          <ThemeToggle />
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
