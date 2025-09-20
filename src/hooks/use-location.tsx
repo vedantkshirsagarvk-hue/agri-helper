@@ -29,18 +29,20 @@ interface LocationProviderProps {
 }
 
 export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) => {
-  const [location, setLocation] = useState<Location | null>(() => {
-    if (typeof window === 'undefined') {
-      return null;
-    }
+  const [location, setLocation] = useState<Location | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
     try {
       const item = window.localStorage.getItem(LOCATION_STORAGE_KEY);
-      return item ? JSON.parse(item) : null;
+      if (item) {
+        setLocation(JSON.parse(item));
+      }
     } catch (error) {
       console.error("Failed to parse location from localStorage", error);
-      return null;
     }
-  });
+  }, []);
 
   const handleSetLocation = (newLocation: Location | null) => {
     setLocation(newLocation);
@@ -53,8 +55,13 @@ export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) 
     }
   };
 
+  const contextValue = {
+    location: isMounted ? location : null,
+    setLocation: handleSetLocation
+  };
+
   return (
-    <LocationContext.Provider value={{ location, setLocation: handleSetLocation }}>
+    <LocationContext.Provider value={contextValue}>
       {children}
     </LocationContext.Provider>
   );
