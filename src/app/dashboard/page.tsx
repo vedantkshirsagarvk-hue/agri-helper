@@ -1,16 +1,27 @@
+
 "use client";
 
 import * as React from "react";
+import dynamic from "next/dynamic";
 import AppSidebar from "@/components/app-sidebar";
 import Header from "@/components/header";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import WeatherCard from "@/components/dashboard/weather-card";
 import MarketPricesCard from "@/components/dashboard/market-prices-card";
 import QuickActionsCard from "@/components/dashboard/quick-actions-card";
-import AiChatbot from "@/components/dashboard/ai-chatbot";
-import PestDetector from "@/components/dashboard/pest-detector";
 import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
-import { Location, LocationProvider, useLocation } from "@/hooks/use-location";
+import { LocationProvider, useLocation } from "@/hooks/use-location";
+import { Skeleton } from "@/components/ui/skeleton";
+
+const AiChatbot = dynamic(() => import("@/components/dashboard/ai-chatbot"), {
+  ssr: false,
+  loading: () => <div className="hidden" />,
+});
+
+const PestDetector = dynamic(() => import("@/components/dashboard/pest-detector"), {
+  ssr: false,
+  loading: () => <div className="hidden" />,
+});
 
 
 function Dashboard() {
@@ -51,11 +62,33 @@ function Dashboard() {
   )
 }
 
+function DashboardLoading() {
+    return (
+        <SidebarProvider>
+            <AppSidebar />
+            <SidebarInset>
+                <Header />
+                <main className="p-4 sm:p-6 lg:p-8">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                        <div className="lg:col-span-3">
+                             <Skeleton className="h-10 w-48" />
+                        </div>
+                        <Skeleton className="h-48 rounded-lg" />
+                        <Skeleton className="h-48 rounded-lg" />
+                        <Skeleton className="h-96 rounded-lg lg:col-span-2" />
+                    </div>
+                </main>
+            </SidebarInset>
+        </SidebarProvider>
+    )
+}
+
 export default function DashboardPage() {
   return (
-    <LocationProvider>
-      <Dashboard />
-    </LocationProvider>
+    <React.Suspense fallback={<DashboardLoading />}>
+      <LocationProvider>
+        <Dashboard />
+      </LocationProvider>
+    </React.Suspense>
   )
 }
-    

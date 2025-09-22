@@ -26,27 +26,21 @@ function StorePageContent() {
   React.useEffect(() => {
     const recommended = searchParams.get('recommended');
     if (recommended) {
-      const recommendedTags = recommended.split(',');
+      const recommendedTags = recommended.split(',').map(tag => tag.trim().toLowerCase());
       const recommendedIds: string[] = [];
-      const filtered = allProducts.filter(product => {
-        const isRecommended = product.tags.some(tag => recommendedTags.includes(tag));
+      
+      const recommendedProducts = allProducts.filter(product => {
+        const isRecommended = product.tags.some(tag => recommendedTags.includes(tag.toLowerCase()));
         if (isRecommended) {
           recommendedIds.push(product.id);
         }
         return isRecommended;
       });
 
-      // Show all products if no specific ones are found, but highlight recommended ones if any
-      const productsToShow = filtered.length > 0 ? filtered : allProducts;
+      const otherProducts = allProducts.filter(product => !recommendedIds.includes(product.id));
       
       // Sort to show recommended products first
-      productsToShow.sort((a, b) => {
-        const aIsRecommended = recommendedIds.includes(a.id);
-        const bIsRecommended = recommendedIds.includes(b.id);
-        if (aIsRecommended && !bIsRecommended) return -1;
-        if (!aIsRecommended && bIsRecommended) return 1;
-        return 0;
-      });
+      const productsToShow = [...recommendedProducts, ...otherProducts];
 
       setFilteredProducts(productsToShow);
       setRecommendedProductIds(recommendedIds);
@@ -75,7 +69,7 @@ function StorePageContent() {
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredProducts.map(product => (
-                <Card key={product.id} className={cn("flex flex-col transition-all", recommendedProductIds.includes(product.id) && "border-primary border-2 shadow-lg")}>
+                <Card key={product.id} className={cn("flex flex-col transition-all hover:shadow-lg", recommendedProductIds.includes(product.id) && "border-primary border-2 shadow-xl")}>
                   <CardHeader>
                     <div className="relative h-40 w-full mb-4">
                       <Image 
@@ -84,6 +78,7 @@ function StorePageContent() {
                         fill
                         className="rounded-lg object-cover"
                         data-ai-hint={product.imageHint}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                        {recommendedProductIds.includes(product.id) && (
                         <Badge variant="default" className="absolute top-2 right-2 flex items-center gap-1">
