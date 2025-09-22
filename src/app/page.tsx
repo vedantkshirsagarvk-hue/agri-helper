@@ -57,11 +57,11 @@ export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
       <Image
-        src="https://picsum.photos/seed/agriculture-scenery/1920/1080"
-        alt="An agricultural landscape"
+        src="https://images.unsplash.com/photo-1627920539352-3c15b1d8756c?q=80&w=1920&auto=format&fit=crop"
+        alt="A farmer in a wheat field with a drone and a tablet, representing smart agriculture."
         fill
         className="absolute z-0 object-cover"
-        data-ai-hint="agricultural field"
+        data-ai-hint="farmer technology"
         priority
       />
       <div className="absolute inset-0 z-10 bg-background/70 backdrop-blur-sm" />
@@ -124,7 +124,7 @@ export default function LoginPage() {
         </Card>
       </div>
 
-      <div className="absolute bottom-4 left-4 z-20 text-xs text-white/70">
+      <div className="absolute bottom-4 left-4 z-20 text-xs text-white/90">
           <p>&copy; 2024 GrAIdian. All rights reserved.</p>
       </div>
     </div>
