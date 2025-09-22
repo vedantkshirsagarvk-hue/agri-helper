@@ -11,7 +11,7 @@ import { GetLiveWeatherInputSchema, WeatherDataSchema, type GetLiveWeatherInput,
 import { z } from 'zod';
 
 // Select the weather API provider: 'openweathermap' or 'weatherapi'
-const WEATHER_API_PROVIDER: 'openweathermap' | 'weatherapi' = 'weatherapi';
+const WEATHER_API_PROVIDER: 'openweathermap' | 'weatherapi' = 'openweathermap';
 
 // Schemas for OpenWeatherMap
 const GeocodeOutputSchema = z.array(z.object({
