@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { createContext, useState, useEffect, useCallback } from "react";
@@ -30,8 +31,10 @@ const translations: Record<Language, Translations> = { en, hi, mr, es, fr };
 
 export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>("en");
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const browserLang = navigator.language.split("-")[0] as Language;
     if (languages.some(l => l.code === browserLang)) {
       setLanguage(browserLang);
@@ -43,11 +46,20 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     },
     [language]
   );
+  
+  const value = {
+    language: isMounted ? language : 'en',
+    setLanguage,
+    t
+  }
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
-    <TranslationContext.Provider value={{ language, setLanguage, t }}>
+    <TranslationContext.Provider value={value}>
       {children}
     </TranslationContext.Provider>
   );
 };
-    
