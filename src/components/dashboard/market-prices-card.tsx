@@ -201,7 +201,7 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(value) => `₹${Number(value).toLocaleString("en-IN")}`}
+                  tickFormatter={(value) => `₹${new Intl.NumberFormat('en-IN').format(Number(value))}`}
                 />
                 <Bar dataKey="price" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
               </BarChart>
@@ -218,7 +218,7 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
               {data?.prices.map((item) => (
                 <TableRow key={item.mandi}>
                   <TableCell className="font-medium">{item.mandi}</TableCell>
-                  <TableCell className="text-right font-medium">₹{item.price.toLocaleString("en-IN")}</TableCell>
+                  <TableCell className="text-right font-medium">₹{new Intl.NumberFormat('en-IN').format(item.price)}</TableCell>
                 </TableRow>
               ))}
             </TableBody>
