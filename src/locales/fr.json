@@ -33,5 +33,6 @@
   "diagnoseAnother": "Diagnostiquer un Autre",
   "autoDetectLocation": "Détection Automatique de Mon Emplacement",
   "store": "Magasin",
-  "shopProducts": "Acheter des Produits Suggérés"
+  "shopProducts": "Acheter des Produits Suggérés",
+  "loginPage": "Page de connexion"
 }

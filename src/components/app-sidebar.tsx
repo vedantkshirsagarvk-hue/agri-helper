@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -22,6 +23,7 @@ import {
   Sun,
   ShoppingBag,
   LogOut,
+  LogIn,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
@@ -32,6 +34,7 @@ import { useRouter } from "next/navigation";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
+  { href: "/", icon: LogIn, label: "loginPage" },
   { href: "/store", icon: ShoppingBag, label: "store" },
   { action: "openChatbot", icon: Bot, label: "chatbot" },
   { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
