@@ -41,11 +41,18 @@ export default function LandingPage() {
             <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
             <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
           </nav>
-          <Link href="/dashboard">
-              <button className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
-                Go to App
-              </button>
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/login">
+                <button className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-6 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
+                  Login
+                </button>
+            </Link>
+            <Link href="/dashboard">
+                <button className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
+                  Go to App
+                </button>
+            </Link>
+          </div>
         </div>
       </header>
 
