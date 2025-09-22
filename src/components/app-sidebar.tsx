@@ -21,6 +21,7 @@ import {
   ShoppingBag,
   LogOut,
   LogIn,
+  Cloud,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
@@ -36,6 +37,7 @@ const navItems = [
   { action: "openChatbot", icon: Bot, label: "chatbot" },
   { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
+  { href: "#weather", icon: Cloud, label: "weather" },
 ];
 
 export default function AppSidebar() {

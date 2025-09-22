@@ -8,6 +8,7 @@ import Header from "@/components/header";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 import MarketPricesCard from "@/components/dashboard/market-prices-card";
 import QuickActionsCard from "@/components/dashboard/quick-actions-card";
+import WeatherCard from "@/components/dashboard/weather-card";
 import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
 import { LocationProvider, useLocation } from "@/hooks/use-location";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -43,14 +44,17 @@ function Dashboard() {
                   Dashboard
                 </h1>
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="w-full lg:col-span-2">
+             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-1">
                     <QuickActionsCard
                         onChatbotOpen={() => setChatbotOpen(true)}
                         onPestDetectorOpen={() => setPestDetectorOpen(true)}
                     />
                 </div>
-                <div className="w-full lg:col-span-2">
+                <div className="lg:col-span-2">
+                    <WeatherCard location={location} />
+                </div>
+                <div className="w-full lg:col-span-3">
                     <MarketPricesCard location={location} />
                 </div>
             </div>
