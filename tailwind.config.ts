@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"PT Sans"', 'sans-serif'],
-        headline: ['Poppins', 'sans-serif'],
+        sans: ['"Orbitron"', 'sans-serif'],
+        headline: ['"Orbitron"', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
