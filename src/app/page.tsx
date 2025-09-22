@@ -57,11 +57,11 @@ export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
       <Image
-        src="https://picsum.photos/seed/agriculture/1920/1080"
-        alt="Agriculture background"
+        src="https://picsum.photos/seed/farmer-field/1920/1080"
+        alt="Farmer in an agriculture field"
         fill
         className="absolute z-0 object-cover"
-        data-ai-hint="agriculture field"
+        data-ai-hint="farmer agriculture"
         priority
       />
       <div className="absolute inset-0 z-10 bg-background/70 backdrop-blur-sm" />
