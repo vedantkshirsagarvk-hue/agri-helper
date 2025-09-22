@@ -141,37 +141,14 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
 
   const data = marketData.find(d => d.crop === selectedCrop);
   
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
-    const x = (e.clientX - left - width / 2) / (width / 2);
-    const y = (e.clientY - top - height / 2) / (height / 2);
-
-    const rotateY = x * 10;
-    const rotateX = -y * 10;
-
-    containerRef.current.style.setProperty('--rotate-x', `${rotateX}deg`);
-    containerRef.current.style.setProperty('--rotate-y', `${rotateY}deg`);
-  };
-
-  const handleMouseLeave = () => {
-    if (!containerRef.current) return;
-    containerRef.current.style.setProperty('--rotate-x', '0deg');
-    containerRef.current.style.setProperty('--rotate-y', '0deg');
-  };
-
   return (
     <div 
       id="market-prices"
-      className="perspective-container"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      ref={containerRef}
     >
-      <Card className="h-full perspective-card">
+      <Card className="h-full">
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <CardTitle className="font-headline">{t("marketPrices")}</CardTitle>
+              <CardTitle>{t("marketPrices")}</CardTitle>
               <Select value={selectedCrop} onValueChange={setSelectedCrop}>
                   <SelectTrigger className="w-full sm:w-[180px]">
                       <SelectValue placeholder={t('selectCrop')} />

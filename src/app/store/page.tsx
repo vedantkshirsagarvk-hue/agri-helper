@@ -56,7 +56,7 @@ function StorePageContent() {
           <Header />
           <main className="p-4 sm:p-6 lg:p-8 flex-1">
             <div className="mb-6">
-              <h1 className="font-headline text-3xl font-bold text-foreground animate-fade-in-down">
+              <h1 className="text-3xl font-bold">
                 {t("store")}
               </h1>
               <p className="text-muted-foreground">
@@ -84,7 +84,7 @@ function StorePageContent() {
                         </Badge>
                       )}
                     </div>
-                    <CardTitle className="font-headline">{product.name}</CardTitle>
+                    <CardTitle>{product.name}</CardTitle>
                     <CardDescription>
                       <Badge variant="secondary">{product.category}</Badge>
                     </CardDescription>

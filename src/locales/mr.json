@@ -1,3 +1,4 @@
+
 {
   "appName": "क्रॉप अ‍ॅडव्हायझर",
   "dashboard": "डॅशबोर्ड",
@@ -34,6 +35,14 @@
   "autoDetectLocation": "माझे स्थान स्वयंचलितपणे शोधा",
   "store": "दुकान",
   "shopProducts": "सुचवलेली उत्पादने खरेदी करा",
+  "goodMorning": "शुभ प्रभात",
+  "goodAfternoon": "शुभ दुपार",
+  "goodEvening": "शुभ संध्या",
+  "weatherIn": "मधील हवामान",
+  "highLow": "उच्च/निम्न",
+  "wind": "वारा",
+  "humidity": "आर्द्रता",
+  "hourlyForecast": "तासाचा अंदाज",
   "loginPage": "लॉगिन पृष्ठ"
 }
     

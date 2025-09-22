@@ -35,6 +35,14 @@
   "autoDetectLocation": "Auto-Detect My Location",
   "store": "Store",
   "shopProducts": "Shop Suggested Products",
+  "goodMorning": "Good Morning",
+  "goodAfternoon": "Good Afternoon",
+  "goodEvening": "Good Evening",
+  "weatherIn": "Weather in",
+  "highLow": "High/Low",
+  "wind": "Wind",
+  "humidity": "Humidity",
+  "hourlyForecast": "Hourly Forecast",
   "loginPage": "Login Page"
 }
     

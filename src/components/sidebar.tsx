@@ -4,13 +4,22 @@
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useTranslation } from "@/hooks/use-translation";
 import {
   LayoutDashboard,
   ShoppingCart,
   Settings,
   LogOut,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
+import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 
@@ -22,42 +31,91 @@ const NAV_ITEMS = [
 export default function Sidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <aside className="hidden w-16 flex-col border-r bg-background sm:flex">
-      <div className="flex h-16 items-center justify-center border-b">
-        <a href="/dashboard">
-          <Logo />
-        </a>
-      </div>
-      <nav className="flex flex-col items-center gap-4 px-2 sm:py-5">
-        {NAV_ITEMS.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8",
-              pathname === item.href &&
-                "bg-accent text-accent-foreground"
-            )}
-          >
-            <item.icon className="h-5 w-5" />
-            <span className="sr-only">{item.href.slice(1)}</span>
+    <aside
+      className={cn(
+        "hidden sm:flex flex-col border-r bg-background transition-all duration-300",
+        isCollapsed ? "w-16" : "w-64"
+      )}
+      data-collapsible={isCollapsed ? 'icon' : 'full'}
+    >
+      <div className={cn("flex h-16 items-center border-b", isCollapsed ? 'justify-center' : 'px-6')}>
+          <a href="/dashboard">
+            <Logo />
           </a>
-        ))}
+      </div>
+      <nav className="flex flex-col gap-2 p-2">
+        <TooltipProvider>
+          {NAV_ITEMS.map((item) => (
+            <Tooltip key={item.href} delayDuration={0}>
+              <TooltipTrigger asChild>
+                <a href={item.href}>
+                  <Button
+                    variant={pathname === item.href ? "secondary" : "ghost"}
+                    className="w-full justify-start"
+                  >
+                    <item.icon className="h-5 w-5" />
+                    <span className={cn("ml-4", isCollapsed && "hidden")}>
+                      {t(item.href.slice(1) as any || 'dashboard')}
+                    </span>
+                    <span className="sr-only">{t(item.href.slice(1) as any || 'dashboard')}</span>
+                  </Button>
+                </a>
+              </TooltipTrigger>
+              {isCollapsed && (
+                <TooltipContent side="right">
+                  {t(item.href.slice(1) as any || 'dashboard')}
+                </TooltipContent>
+              )}
+            </Tooltip>
+          ))}
+        </TooltipProvider>
       </nav>
-      <div className="mt-auto flex flex-col items-center gap-4 p-2">
-        <div className="mt-auto flex flex-col items-center gap-4">
-            <ThemeToggle />
-            <Button variant="ghost" size="icon" className="text-muted-foreground">
-                <Settings className="h-5 w-5" />
-                <span className="sr-only">{t("settings")}</span>
-            </Button>
-             <a href="/" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8">
-                <LogOut className="h-5 w-5" />
-                <span className="sr-only">{t("logout")}</span>
-            </a>
+      <div className="mt-auto p-2">
+        <div className="flex flex-col gap-2">
+          <ThemeToggle />
+           <TooltipProvider>
+            <Tooltip delayDuration={0}>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" className="w-full justify-start">
+                  <Settings className="h-5 w-5" />
+                  <span className={cn("ml-4", isCollapsed && "hidden")}>
+                    {t("settings")}
+                  </span>
+                  <span className="sr-only">{t("settings")}</span>
+                </Button>
+              </TooltipTrigger>
+              {isCollapsed && (
+                <TooltipContent side="right">{t("settings")}</TooltipContent>
+              )}
+            </Tooltip>
+          </TooltipProvider>
+          <TooltipProvider>
+            <Tooltip delayDuration={0}>
+              <TooltipTrigger asChild>
+                <a href="/">
+                  <Button variant="ghost" className="w-full justify-start">
+                    <LogOut className="h-5 w-5" />
+                    <span className={cn("ml-4", isCollapsed && "hidden")}>
+                      {t("logout")}
+                    </span>
+                    <span className="sr-only">{t("logout")}</span>
+                  </Button>
+                </a>
+              </TooltipTrigger>
+              {isCollapsed && (
+                <TooltipContent side="right">{t("logout")}</TooltipContent>
+              )}
+            </Tooltip>
+          </TooltipProvider>
         </div>
+      </div>
+       <div className="p-2 border-t">
+          <Button variant="ghost" size="icon" className="w-full" onClick={() => setIsCollapsed(!isCollapsed)}>
+            {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
+          </Button>
       </div>
     </aside>
   );

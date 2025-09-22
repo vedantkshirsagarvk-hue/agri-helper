@@ -2,46 +2,22 @@
 "use client";
 
 import * as React from "react";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import './theme-toggle.css';
+import { Button } from "@/components/ui/button";
 
 export default function ThemeToggle() {
     const { theme, setTheme } = useTheme();
-    const [isMounted, setIsMounted] = React.useState(false);
-
-    React.useEffect(() => {
-        setIsMounted(true);
-    }, []);
-
-    const handleToggle = () => {
-        setTheme(theme === 'dark' ? 'light' : 'dark');
-    };
-    
-    if (!isMounted) {
-        return null;
-    }
 
     return (
-        <>
-            <input id="switch" type="checkbox" checked={theme === 'dark'} onChange={handleToggle} />
-            <div className="app">
-                <div className="body">
-                    <div className="phone">
-                        <div className="content">
-                            <div className="circle">
-                                <div className="crescent"></div>
-                            </div>
-                            <label htmlFor="switch">
-                                <div className="toggle"></div>
-                                <div className="names">
-                                    <p className="light">Light</p>
-                                    <p className="dark">Dark</p>
-                                </div>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </>
+        <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+        >
+            <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+            <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+            <span className="sr-only">Toggle theme</span>
+        </Button>
     );
 }

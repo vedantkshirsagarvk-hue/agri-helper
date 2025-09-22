@@ -1,11 +1,18 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef, MouseEvent } from 'react';
 import {
   getLiveWeather,
   GetLiveWeatherOutput,
 } from '@/ai/flows/get-live-weather';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
 import {
     Cloud,
     CloudDrizzle,
@@ -15,10 +22,14 @@ import {
     CloudSnow,
     Cloudy,
     Sun,
+    Sunrise,
+    Sunset,
+    Wind,
+    Droplets,
+    Thermometer,
 } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { type Location } from '@/hooks/use-location';
-import './weather-card.css';
 
 type WeatherData = GetLiveWeatherOutput;
 
@@ -45,6 +56,12 @@ const WeatherIcon: React.FC<{ condition: string; className?: string }> = ({
   return <Icon className={className} />;
 };
 
+const getGreeting = (t: (key: string) => string) => {
+  const hour = new Date().getHours();
+  if (hour < 12) return t('goodMorning');
+  if (hour < 18) return t('goodAfternoon');
+  return t('goodEvening');
+};
 
 interface WeatherCardProps {
   location: Location | null;
@@ -54,8 +71,15 @@ export default function WeatherCard({ location }: WeatherCardProps) {
   const { t } = useTranslation();
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState(true);
-  const [currentTime, setCurrentTime] = useState('');
-  const [currentDate, setCurrentDate] = useState('');
+  const [greeting, setGreeting] = useState('');
+
+  useEffect(() => {
+    setGreeting(getGreeting(t));
+    const timer = setInterval(() => {
+      setGreeting(getGreeting(t));
+    }, 60000);
+    return () => clearInterval(timer);
+  }, [t]);
 
   useEffect(() => {
     const fetchWeather = async () => {
@@ -75,73 +99,82 @@ export default function WeatherCard({ location }: WeatherCardProps) {
     };
 
     fetchWeather();
-    
-    const timer = setInterval(() => {
-        const now = new Date();
-        setCurrentTime(now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-        setCurrentDate(now.toLocaleDateString([], { weekday: 'short', month: '2-digit', day: '2-digit' }).toUpperCase());
-    }, 1000);
-    
-    return () => clearInterval(timer);
-
   }, [location]);
 
   if (loading) {
     return (
-        <div className="card-weather">
-            <div className="flex items-center justify-center h-full">
-                <p>Loading weather...</p>
-            </div>
-        </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('weather')}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>Loading weather...</p>
+        </CardContent>
+      </Card>
     );
   }
 
   if (!weather) {
     return (
-        <div className="card-weather">
-            <div className="flex items-center justify-center h-full">
-                <p>{t('selectLocation')}</p>
-            </div>
-        </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>{t('weather')}</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p>{t('selectLocation')}</p>
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <div className="card-weather">
-      <section className="info-section">
-        <div className="background-design">
-          <div className="circle"></div>
-          <div className="circle"></div>
-          <div className="circle"></div>
+    <Card className="h-full">
+      <CardHeader>
+        <CardTitle>{greeting}</CardTitle>
+        <CardDescription>{t('weatherIn')} {weather.city}</CardDescription>
+      </CardHeader>
+      <CardContent className="grid grid-cols-2 gap-6">
+        <div className="flex flex-col items-center justify-center gap-2">
+            <WeatherIcon condition={weather.condition} className="h-16 w-16 text-accent" />
+            <p className="text-4xl font-bold">{Math.round(weather.temperature)}°C</p>
+            <p className="text-muted-foreground">{weather.condition}</p>
         </div>
-        <div className="left-side">
-          <div className="weather">
-            <div>
-              <WeatherIcon condition={weather.condition} className="h-full w-full" />
+        <div className="space-y-4">
+            <div className="flex justify-between">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                    <Thermometer className="h-5 w-5" />
+                    <span>{t('highLow')}</span>
+                </div>
+                <span className="font-medium">{Math.round(weather.maxTemp)}°/{Math.round(weather.minTemp)}°</span>
             </div>
-            <div className="capitalize">{weather.condition}</div>
-          </div>
-          <div className="temperature">{Math.round(weather.temperature)}°</div>
-          <div className="range">{Math.round(weather.maxTemp)}°/{Math.round(weather.minTemp)}°</div>
+            <div className="flex justify-between">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                    <Wind className="h-5 w-5" />
+                    <span>{t('wind')}</span>
+                </div>
+                <span className="font-medium">{weather.windSpeed} km/h</span>
+            </div>
+            <div className="flex justify-between">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                    <Droplets className="h-5 w-5" />
+                    <span>{t('humidity')}</span>
+                </div>
+                <span className="font-medium">{weather.humidity}%</span>
+            </div>
         </div>
-        <div className="right-side">
-          <div>
-            <div className="hour">{currentTime}</div>
-            <div className="date">{currentDate}</div>
+         <div className="col-span-2 mt-4">
+          <p className="mb-2 font-semibold text-muted-foreground">{t('hourlyForecast')}</p>
+          <div className="grid grid-cols-4 gap-2 text-center">
+            {weather.forecast.map((item, index) => (
+              <div key={index} className="flex flex-col items-center rounded-lg bg-muted/50 p-2">
+                <p className="text-sm">{item.time}</p>
+                <WeatherIcon condition={item.condition} className="my-1 h-6 w-6 text-muted-foreground" />
+                <p className="font-semibold">{Math.round(item.temperature)}°</p>
+              </div>
+            ))}
           </div>
-          <div className="city">{weather.city}</div>
         </div>
-      </section>
-      <section className="days-section">
-          {weather.forecast.map((day, index) => (
-             <button key={index}>
-                <span className="day">{new Date(new Date().getTime() + (index + 1) * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</span>
-                <span className="icon-weather-day">
-                    <WeatherIcon condition={day.condition} />
-                </span>
-             </button>
-          ))}
-      </section>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

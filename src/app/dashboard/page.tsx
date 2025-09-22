@@ -39,19 +39,19 @@ function Dashboard() {
             <Header />
             <main className="p-4 sm:p-6 lg:p-8 flex-1">
               <div className="mb-6">
-                   <h1 className="font-headline text-3xl font-bold text-foreground animate-fade-in-down">
+                   <h1 className="text-3xl font-bold">
                     Dashboard
                   </h1>
               </div>
                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  <div className="lg:col-span-2">
+                      <WeatherCard location={location} />
+                  </div>
                   <div className="lg:col-span-1">
                       <QuickActionsCard
                           onChatbotOpen={() => setChatbotOpen(true)}
                           onPestDetectorOpen={() => setPestDetectorOpen(true)}
                       />
-                  </div>
-                  <div className="lg:col-span-2 flex justify-center">
-                      <WeatherCard location={location} />
                   </div>
                   <div className="w-full lg:col-span-3">
                       <MarketPricesCard location={location} />
