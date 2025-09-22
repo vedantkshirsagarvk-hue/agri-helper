@@ -57,11 +57,11 @@ export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
       <Image
-        src="https://picsum.photos/seed/farmer-field/1920/1080"
-        alt="Farmer in an agriculture field"
+        src="https://picsum.photos/seed/agriculture-scenery/1920/1080"
+        alt="An agricultural landscape"
         fill
         className="absolute z-0 object-cover"
-        data-ai-hint="farmer agriculture"
+        data-ai-hint="agricultural field"
         priority
       />
       <div className="absolute inset-0 z-10 bg-background/70 backdrop-blur-sm" />
@@ -106,7 +106,7 @@ export default function LoginPage() {
                     </FormItem>
                   )}
                 />
-                 <Button type="submit" className="w-full">
+                 <Button type="submit" className="w-full shadow-lg ring-1 ring-black/5">
                   <LogIn className="mr-2 h-4 w-4" />
                   Sign In
                 </Button>
