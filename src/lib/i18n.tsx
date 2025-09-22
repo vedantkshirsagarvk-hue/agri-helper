@@ -7,14 +7,20 @@ import hi from "@/locales/hi.json";
 import mr from "@/locales/mr.json";
 import es from "@/locales/es.json";
 import fr from "@/locales/fr.json";
+import bn from "@/locales/bn.json";
+import ta from "@/locales/ta.json";
+import te from "@/locales/te.json";
 
 type Translations = typeof en;
-export type Language = "en" | "hi" | "mr" | "es" | "fr";
+export type Language = "en" | "hi" | "mr" | "es" | "fr" | "bn" | "ta" | "te";
 
 export const languages: { code: Language; name: string }[] = [
     { code: 'en', name: 'English' },
     { code: 'hi', name: 'हिन्दी' }, // Hindi
     { code: 'mr', name: 'मराठी' }, // Marathi
+    { code: 'bn', name: 'বাংলা' }, // Bengali
+    { code: 'ta', name: 'தமிழ்' }, // Tamil
+    { code: 'te', name: 'తెలుగు' }, // Telugu
     { code: 'es', name: 'Español' }, // Spanish
     { code: 'fr', name: 'Français' }, // French
 ];
@@ -27,7 +33,7 @@ interface TranslationContextType {
 
 export const TranslationContext = createContext<TranslationContextType | undefined>(undefined);
 
-const translations: Record<Language, Translations> = { en, hi, mr, es, fr };
+const translations: Record<Language, Translations> = { en, hi, mr, es, fr, bn, ta, te };
 
 export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>("en");
