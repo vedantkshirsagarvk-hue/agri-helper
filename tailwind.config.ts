@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Orbitron"', 'sans-serif'],
+        sans: ['"PT Sans"', 'sans-serif'],
         headline: ['"Orbitron"', 'sans-serif'],
       },
       colors: {
