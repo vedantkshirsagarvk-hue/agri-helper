@@ -105,14 +105,13 @@ export function LocationSelector() {
 
   return (
     <>
-      <Button
-        variant="outline"
+      <button
         className="border px-3 py-2 rounded-md flex items-center text-sm"
         onClick={() => handleOpenChange(true)}
       >
         <MapPin className="mr-2 h-4 w-4" />
         {location ? "Change Location" : "Set Location"}
-      </Button>
+      </button>
 
       <Dialog open={isLocationModalOpen} onOpenChange={handleOpenChange}>
         <DialogContent>
@@ -136,7 +135,7 @@ export function LocationSelector() {
                     <Select value={selectedDistrict || ''} onValueChange={setSelectedDistrict} disabled={!selectedState}>
                         <SelectTrigger>
                             <SelectValue placeholder={t('selectDistrict')} />
-                        </Trigger>
+                        </SelectTrigger>
                         <SelectContent>
                              {districts.map(d => <SelectItem key={d} value={d}>{d}</SelectItem>)}
                         </SelectContent>
