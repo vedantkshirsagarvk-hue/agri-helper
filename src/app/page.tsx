@@ -47,7 +47,7 @@ export default function LandingPage() {
             <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
             <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
             <LanguageSelector />
             <Button variant="outline" asChild>
                 <Link href="/login">
