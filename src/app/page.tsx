@@ -74,10 +74,8 @@ export default function LandingPage() {
               Get real-time AI-powered insights for crop management, pest detection, market prices, and weather forecasts. Everything a modern farmer needs.
             </p>
             <div className="mt-8 flex justify-center gap-4">
-              <Link href="/login">
-                <button className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
+              <Link href="/login" className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
                   Get Started
-                </button>
               </Link>
               <Link href="#about">
                  <button className="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
