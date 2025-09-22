@@ -130,11 +130,10 @@ export default function LandingPage() {
                     </div>
                     <div className="relative h-80 w-full rounded-lg">
                          <Image 
-                            src="https://picsum.photos/seed/farmer-using-tech/800/600"
+                            src="https://images.unsplash.com/photo-1744230673231-865d54a0aba4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxFbXBvd2VyaW5nJTIwRmFybWVycyUyMHdpdGglMjBUZWNobm9sb2d5fGVufDB8fHx8MTc1ODU3MDYxMXww&ixlib=rb-4.1.0&q=80&w=1080"
                             alt="Farmer using technology in a field"
                             fill
                             className="rounded-lg object-cover"
-                            data-ai-hint="farmer technology"
                             sizes="(max-width: 768px) 100vw, 50vw"
                         />
                     </div>
