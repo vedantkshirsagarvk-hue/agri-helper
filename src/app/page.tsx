@@ -57,11 +57,11 @@ export default function LoginPage() {
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
       <Image
-        src="https://images.unsplash.com/photo-1627920539352-3c15b1d8756c?q=80&w=1920&auto=format&fit=crop"
-        alt="A farmer in a wheat field with a drone and a tablet, representing smart agriculture."
+        src="https://images.unsplash.com/photo-1571210862729-bb812d352138?q=80&w=1974&auto=format&fit=crop"
+        alt="Lush green agricultural field with crops."
         fill
         className="absolute z-0 object-cover"
-        data-ai-hint="farmer technology"
+        data-ai-hint="agriculture field"
         priority
       />
       <div className="absolute inset-0 z-10 bg-background/70 backdrop-blur-sm" />
