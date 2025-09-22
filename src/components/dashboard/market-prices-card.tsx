@@ -170,7 +170,7 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
     >
       <Card className="h-full perspective-card">
         <CardHeader>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <CardTitle className="font-headline">{t("marketPrices")}</CardTitle>
               <Select value={selectedCrop} onValueChange={setSelectedCrop}>
                   <SelectTrigger className="w-full sm:w-[180px]">
