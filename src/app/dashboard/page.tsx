@@ -11,6 +11,7 @@ import QuickActionsCard from "@/components/dashboard/quick-actions-card";
 import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
 import { LocationProvider, useLocation } from "@/hooks/use-location";
 import { Skeleton } from "@/components/ui/skeleton";
+import WeatherCard from "@/components/dashboard/weather-card";
 
 const AiChatbot = dynamic(() => import("@/components/dashboard/ai-chatbot"), {
   ssr: false,
@@ -48,6 +49,9 @@ function Dashboard() {
                     onChatbotOpen={() => setChatbotOpen(true)}
                     onPestDetectorOpen={() => setPestDetectorOpen(true)}
                 />
+                <div className="flex justify-center">
+                  <WeatherCard location={location} />
+                </div>
                 <div className="w-full">
                     <MarketPricesCard location={location} />
                 </div>

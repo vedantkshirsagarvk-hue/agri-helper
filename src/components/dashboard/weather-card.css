@@ -1,131 +1,175 @@
-.cardm {
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 180px;
+  width: 280px;
+  border-radius: 25px;
+  background: lightgrey;
+  overflow: hidden;
+  transition: 100ms ease;
+  box-shadow: rgba(0, 0, 0, 0.15) 2px 3px 4px;
+}
+
+/* ---------- Info section ---------- */
+
+.info-section {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 75%;
+  color: white;
 }
 
-.card {
-  position: absolute;
-  width: 250px;
-  height: 130px;
-  border-radius: 25px;
-  background: hsl(var(--card));
-  color: hsl(var(--card-foreground));
-  z-index: 2;
-  transition: .4s ease-in-out;
+.left-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  z-index: 1;
+  padding-left: 18px;
+}
+
+button {
+  display: block;
+  border: none;
+  background: transparent;
 }
 
 .weather {
-  position: relative;
-  margin: 1em;
-}
-
-.main {
-  font-size: 2em;
-  position: relative;
-  top: -3em;
-  left: 4.3em;
-}
-
-.mainsub {
-  position: relative;
-  top: -10.2em;
-  left: 14em;
-  font-size: 0.6em;
-}
-
-.card2 {
-  position: absolute;
   display: flex;
-  flex-direction: row;
-  width: 250px;
-  height: 130px;
-  border-radius: 35px;
-  background: hsl(var(--card));
-  z-index: 1;
-  transition: .4s ease-in-out;
-}
-
-.card:hover {
-  background-color: hsl(var(--accent));
-  cursor: pointer;
-}
-
-.card:hover .main, .card:hover .mainsub {
-  color: hsl(var(--accent-foreground));
-}
-
-.card:hover+.card2 {
-  height: 250px;
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 0px;
-  top: -130px;
-}
-
-.card:hover+.card2 .lower {
-  top: 15.2em;
-}
-
-.upper {
-  display: flex;
-  flex-direction: row;
-  position: relative;
-  color: hsl(var(--card-foreground));
-  left: 1.8em;
-  top: 9em;
-  gap: 4em;
-}
-
-.humiditytext {
-  position: relative;
-  left: 3.6em;
-  top: 2.7em;
-  font-size: 0.6em;
-}
-
-.airtext {
-  position: relative;
-  left: 3.8em;
-  top: 2.7em;
-  font-size: 0.6em;
-}
-
-.lower {
-  display: flex;
-  flex-direction: row;
-  position: absolute;
-  text-align: center;
-  color: hsl(var(--card-foreground));
-  left: 3em;
-  top: 1em;
-  margin-top: 0.7em;
-  font-size: 0.7em;
-  transition: .4s ease-in-out;
-}
-
-.aqi {
-  margin-right: 3.25em;
-}
-
-.realfeel {
-  margin-right: 1.8em;
-}
-
-.card3 {
-  position: absolute;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
   align-items: center;
-  width: 250px;
-  height: 30px;
-  top: 4.7em;
-  left: 0em;
-  font-size: 1.24em;
-  border-bottom-left-radius: 35px;
-  border-bottom-right-radius: 35px;
-  background: limegreen;
-  transition: .4s ease-in-out;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.weather div {
+  display: flex;
+  align-items: center;
+}
+
+.weather div:nth-child(1) {
+  width: 40%;
+  height: auto;
+}
+
+.temperature {
+  font-size: 34pt;
+  font-weight: 500;
+  line-height: 8%;
+}
+
+.right-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 100%;
+  padding-right: 18px;
+  z-index: 1;
+}
+
+.right-side > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.hour {
+  font-size: 19pt;
+  line-height: 1em;
+}
+
+.date {
+  font-size: 15px;
+}
+
+/* ---------- Background ---------- */
+.background-design {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: #ec7263;
+  overflow: hidden;
+}
+
+.circle {
+  background-color: #efc745;
+}
+
+.circle:nth-child(1) {
+  position: absolute;
+  top: -80%;
+  right: -50%;
+  width: 300px;
+  height: 300px;
+  opacity: 0.4;
+  border-radius: 50%;
+}
+
+.circle:nth-child(2) {
+  position: absolute;
+  top: -70%;
+  right: -30%;
+  width: 210px;
+  height: 210px;
+  opacity: 0.4;
+  border-radius: 50%;
+}
+
+.circle:nth-child(3) {
+  position: absolute;
+  top: -35%;
+  right: -8%;
+  width: 100px;
+  height: 100px;
+  opacity: 1;
+  border-radius: 50%;
+}
+
+/* ---------- Days section ---------- */
+.days-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 25%;
+  background-color: #974859;
+  gap: 2px;
+  box-shadow: inset 0px 2px 5px #974859;
+}
+
+.days-section button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  background-color: #a75265;
+  box-shadow: inset 0px 2px 5px #974859;
+  cursor: pointer;
+  transition: 100ms ease;
+  gap: 5px;
+}
+
+.days-section button:hover {
+  scale: 0.9;
+  border-radius: 10px;
+}
+
+.days-section .day {
+  font-size: 10pt;
+  font-weight: 500;
   color: white;
+  opacity: 0.7;
+}
+
+.icon-weather-day {
+  display: flex;
+  align-items: center;
+  width: 20px;
+  height: 100%;
 }
