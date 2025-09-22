@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import AppSidebar from "@/components/app-sidebar";
 import Header from "@/components/header";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
-import WeatherCard from "@/components/dashboard/weather-card";
 import MarketPricesCard from "@/components/dashboard/market-prices-card";
 import QuickActionsCard from "@/components/dashboard/quick-actions-card";
 import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
@@ -49,9 +48,6 @@ function Dashboard() {
                     onChatbotOpen={() => setChatbotOpen(true)}
                     onPestDetectorOpen={() => setPestDetectorOpen(true)}
                 />
-                <div className="flex justify-center">
-                    <WeatherCard location={location} />
-                </div>
                 <div className="w-full">
                     <MarketPricesCard location={location} />
                 </div>

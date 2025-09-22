@@ -17,7 +17,6 @@ import {
   Bot,
   ScanEye,
   LineChart,
-  CloudSun,
   Settings,
   ShoppingBag,
   LogOut,
@@ -37,7 +36,6 @@ const navItems = [
   { action: "openChatbot", icon: Bot, label: "chatbot" },
   { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
-  { href: "#weather", icon: CloudSun, label: "weather" },
 ];
 
 export default function AppSidebar() {
