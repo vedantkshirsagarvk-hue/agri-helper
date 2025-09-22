@@ -11,7 +11,7 @@ export default function Header() {
   const { location } = useLocation();
 
   return (
-    <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-4 border-b bg-background px-4 sm:px-6">
+    <header className="sticky top-0 z-10 flex h-16 items-center justify-between gap-4 border-b bg-background px-4 sm:px-6">
       <div>
         <h1 className="font-semibold text-lg">{t('dashboard')}</h1>
         {location && <p className="text-xs text-muted-foreground">{`${location.district}, ${location.state}`}</p>}

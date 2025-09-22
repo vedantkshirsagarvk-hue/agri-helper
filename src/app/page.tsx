@@ -14,6 +14,8 @@ import {
   Bot,
 } from "lucide-react";
 import Link from "next/link";
+import { LanguageSelector } from "@/components/language-selector";
+import { useTranslation } from "@/hooks/use-translation";
 
 const FeatureCard = ({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) => (
     <div className="flex flex-col items-center p-6 text-center bg-card rounded-lg shadow-md transition-transform hover:-translate-y-1">
@@ -26,6 +28,7 @@ const FeatureCard = ({ icon, title, description }: { icon: React.ReactNode; titl
 );
 
 export default function LandingPage() {
+    const { t } = useTranslation();
     return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
@@ -33,15 +36,16 @@ export default function LandingPage() {
             <Link href="/" className="flex items-center gap-2">
                 <Leaf className="h-7 w-7 text-primary" />
                 <span className="text-xl font-bold font-headline text-primary">
-                    Crop Adviser
+                    {t('appName')}
                 </span>
             </Link>
-          <nav className="hidden gap-6 md:flex">
+          <nav className="hidden gap-6 md:flex items-center">
             <Link href="#features" className="text-sm font-medium transition-colors hover:text-primary">Features</Link>
             <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
             <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
           </nav>
           <div className="flex items-center gap-2">
+            <LanguageSelector />
             <Link href="/login">
                 <button className="inline-flex h-10 items-center justify-center rounded-md border border-input bg-background px-6 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
                   Login
@@ -74,9 +78,9 @@ export default function LandingPage() {
               Get real-time AI-powered insights for crop management, pest detection, market prices, and weather forecasts. Everything a modern farmer needs.
             </p>
             <div className="mt-8 flex justify-center gap-4">
-              <Link href="/login" className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
+              <a href="/login" className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
                 Get Started
-              </Link>
+              </a>
               <Link href="#about">
                  <button className="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
                   Learn More

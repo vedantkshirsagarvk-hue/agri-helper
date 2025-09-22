@@ -28,6 +28,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Leaf } from "lucide-react";
 import { useTranslation } from "@/hooks/use-translation";
+import { LanguageSelector } from "@/components/language-selector";
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -56,6 +57,9 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-muted/50">
+      <div className="absolute top-4 right-4">
+        <LanguageSelector />
+      </div>
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <div className="mb-4 flex justify-center">
