@@ -11,7 +11,7 @@ import { GetLiveWeatherInputSchema, WeatherDataSchema, type GetLiveWeatherInput,
 import { z } from 'zod';
 
 // Select the weather API provider: 'openweathermap' or 'weatherapi'
-const WEATHER_API_PROVIDER: 'openweathermap' | 'weatherapi' = 'openweathermap';
+const WEATHER_API_PROVIDER: 'openweathermap' | 'weatherapi' = 'weatherapi';
 
 // Schemas for OpenWeatherMap
 const GeocodeOutputSchema = z.array(z.object({
@@ -82,7 +82,10 @@ const getGeocodeForLocation = ai.defineTool(
         if (!apiKey) throw new Error("OPENWEATHERMAP_API_KEY is not set.");
         const url = `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${apiKey}`;
         const response = await fetch(url);
-        if (!response.ok) throw new Error('Failed to fetch geocoding data.');
+        if (!response.ok) {
+            const errorBody = await response.text();
+            throw new Error(`Failed to fetch geocoding data from OWM: ${response.status} ${errorBody}`);
+        }
         return response.json();
     }
 );
@@ -103,8 +106,13 @@ const fetchWeatherFromOWM = ai.defineTool(
 
         const [weatherResponse, forecastResponse] = await Promise.all([fetch(weatherUrl), fetch(forecastUrl)]);
 
-        if (!weatherResponse.ok || !forecastResponse.ok) {
-            throw new Error('Failed to fetch weather or forecast data.');
+        if (!weatherResponse.ok) {
+            const errorBody = await weatherResponse.text();
+            throw new Error(`Failed to fetch weather from OWM: ${weatherResponse.status} ${errorBody}`);
+        }
+        if (!forecastResponse.ok) {
+            const errorBody = await forecastResponse.text();
+            throw new Error(`Failed to fetch forecast from OWM: ${forecastResponse.status} ${errorBody}`);
         }
 
         const weather = await weatherResponse.json();
