@@ -108,13 +108,14 @@ export function LocationSelector() {
       <span className="text-sm text-muted-foreground hidden sm:inline">
         {location ? `${location.district}, ${location.state}` : t('selectLocation')}
       </span>
-      <button
+      <Button
+        variant="outline"
         className="border px-3 py-2 rounded-md flex items-center text-sm"
         onClick={() => handleOpenChange(true)}
       >
         <MapPin className="mr-2 h-4 w-4" />
         {location ? "Change Location" : "Set Location"}
-      </button>
+      </Button>
 
       <Dialog open={isLocationModalOpen} onOpenChange={handleOpenChange}>
         <DialogContent>
