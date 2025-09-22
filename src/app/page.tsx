@@ -1,7 +1,7 @@
+
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -16,7 +16,6 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Form,
   FormControl,
@@ -27,7 +26,7 @@ import {
 } from "@/components/ui/form";
 import { toast } from "@/hooks/use-toast";
 import { Logo } from "@/components/logo";
-import { Leaf, LogIn } from "lucide-react";
+import { LogIn } from "lucide-react";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Invalid email address." }),
@@ -55,12 +54,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background">
-       <div className="absolute inset-0 z-0 gradient-background" />
-      <div className="absolute inset-0 z-10 bg-background/50 backdrop-blur-sm" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute z-0 h-full w-full object-cover"
+      >
+        <source src="https://firebasestorage.googleapis.com/v0/b/genkit-918a9.appspot.com/o/prototyping%2F9291185-hd_1920_1080_24fps.mp4?alt=media&token=e5876356-85c8-47a2-9493-0248f764a7cc" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div className="absolute inset-0 z-10 bg-background/60 backdrop-blur-sm" />
       
       <div className="relative z-20 flex flex-col items-center p-4">
-        <Card className="w-full max-w-sm">
+        <Card className="w-full max-w-sm bg-background/80">
           <CardHeader className="text-center">
             <div className="mx-auto mb-4 flex justify-center">
               <Logo />
@@ -117,19 +125,9 @@ export default function LoginPage() {
         </Card>
       </div>
 
-       <div className="absolute bottom-4 right-4 z-20">
-        <Image 
-            src="https://picsum.photos/seed/farmer-landscape/1200/800"
-            alt="Farming landscape"
-            width={300}
-            height={200}
-            className="rounded-lg shadow-2xl opacity-50"
-            data-ai-hint="farm landscape"
-        />
-       </div>
-        <div className="absolute bottom-4 left-4 z-20 text-xs text-background/70">
-            <p>&copy; 2024 GrAIdian. All rights reserved.</p>
-        </div>
+      <div className="absolute bottom-4 left-4 z-20 text-xs text-white/70">
+          <p>&copy; 2024 GrAIdian. All rights reserved.</p>
+      </div>
     </div>
   );
 }

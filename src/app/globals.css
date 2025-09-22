@@ -101,27 +101,3 @@ body {
     box-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.15);
   }
 }
-
-.gradient-background {
-  background: linear-gradient(
-    -45deg,
-    #b2d8b2, /* Light Green */
-    #f0e68c, /* Khaki */
-    #add8e6, /* Light Blue */
-    #98fb98  /* Pale Green */
-  );
-  background-size: 400% 400%;
-  animation: gradient-bg 15s ease infinite;
-}
-
-.dark .gradient-background {
-    background: linear-gradient(
-    -45deg,
-    #2e4b34, /* Dark Green */
-    #555328, /* Dark Khaki */
-    #2c3e50, /* Dark Blue */
-    #3c5f3c  /* Dark Pale Green */
-  );
-  background-size: 400% 400%;
-  animation: gradient-bg 15s ease infinite;
-}
