@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -22,6 +21,7 @@ import { useTranslation } from '@/hooks/use-translation';
 import { reverseGeocode } from '@/ai/flows/reverse-geocode-flow';
 import { MapPin, Loader2 } from 'lucide-react';
 import allLocations from '@/lib/india-locations.json';
+import { Button } from '@/components/ui/button';
 
 type State = {
   name: string;
@@ -108,10 +108,13 @@ export function LocationSelector() {
       <span className="text-sm text-muted-foreground hidden sm:inline">
         {location ? `${location.district}, ${location.state}` : t('selectLocation')}
       </span>
-      <Button variant="outline" onClick={() => handleOpenChange(true)}>
+      <button
+        className="border px-3 py-2 rounded-md flex items-center text-sm"
+        onClick={() => handleOpenChange(true)}
+      >
         <MapPin className="mr-2 h-4 w-4" />
         {location ? "Change Location" : "Set Location"}
-      </Button>
+      </button>
 
       <Dialog open={isLocationModalOpen} onOpenChange={handleOpenChange}>
         <DialogContent>
