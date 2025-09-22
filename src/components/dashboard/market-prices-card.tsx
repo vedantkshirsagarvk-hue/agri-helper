@@ -183,7 +183,7 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
                   </SelectContent>
               </Select>
           </div>
-          <CardDescription>Price per quintal (₹) in nearby mandis</CardDescription>
+          <CardDescription>Price in Indian Rupees (₹) per quintal</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-6">
           <div className="h-[200px]">
