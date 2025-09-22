@@ -201,7 +201,7 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
                   fontSize={12}
                   tickLine={false}
                   axisLine={false}
-                  tickFormatter={(value) => `₹${value.toLocaleString("en-IN")}`}
+                  tickFormatter={(value) => `₹${Number(value).toLocaleString("en-IN")}`}
                 />
                 <Bar dataKey="price" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
               </BarChart>
