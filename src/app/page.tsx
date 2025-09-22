@@ -36,17 +36,19 @@ export default function LandingPage() {
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
         <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
-            <Link href="/" className="flex items-center gap-2">
-                <Leaf className="h-7 w-7 text-primary" />
-                <span className="text-xl font-bold font-headline text-primary">
-                    {t('appName')}
-                </span>
-            </Link>
-          <nav className="hidden gap-6 md:flex items-center">
-            <Link href="#features" className="text-sm font-medium transition-colors hover:text-primary">Features</Link>
-            <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
-            <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
-          </nav>
+            <div className="flex items-center gap-6">
+                <Link href="/" className="flex items-center gap-2">
+                    <Leaf className="h-7 w-7 text-primary" />
+                    <span className="text-xl font-bold font-headline text-primary">
+                        {t('appName')}
+                    </span>
+                </Link>
+                <nav className="hidden gap-6 md:flex items-center">
+                    <Link href="#features" className="text-sm font-medium transition-colors hover:text-primary">Features</Link>
+                    <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
+                    <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
+                </nav>
+            </div>
           <div className="flex items-center gap-4">
             <LanguageSelector />
             <Button variant="outline" asChild>
