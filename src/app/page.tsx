@@ -68,11 +68,6 @@ const Card = ({ icon, title, children }: { icon: React.ReactNode; title: string;
 );
 
 export default function AgriSmartPage() {
-    const dashboardRef = React.useRef<HTMLDivElement>(null);
-
-    const scrollToDashboard = () => {
-        dashboardRef.current?.scrollIntoView({ behavior: 'smooth' });
-    };
     
     // Sample Data
     const crops = [
@@ -119,13 +114,13 @@ export default function AgriSmartPage() {
             <p className="text-xl hero-text mb-8 max-w-2xl">
                 Real-time updates on crops, weather, market prices, and labor availability.
             </p>
-            <button onClick={scrollToDashboard} className="hero-button font-bold py-3 px-6 rounded-lg text-lg">
-                View Dashboard
-            </button>
+            <a href="/dashboard" className="hero-button font-bold py-3 px-6 rounded-lg text-lg">
+                Get Started
+            </a>
         </section>
 
         {/* Dashboard Section */}
-        <section className="py-16 px-8" id="dashboard" ref={dashboardRef}>
+        <section className="py-16 px-8" id="dashboard">
             <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <Card icon={<Leaf />} title="Crop Info">
                     {crops.map(c => <p key={c.name} className="mb-1">{c.name}: <span className="font-medium">{c.status}</span></p>)}
@@ -157,5 +152,3 @@ export default function AgriSmartPage() {
     </>
   );
 }
-
-    
