@@ -19,8 +19,6 @@ import {
   LineChart,
   CloudSun,
   Settings,
-  Moon,
-  Sun,
   ShoppingBag,
   LogOut,
   LogIn,
@@ -28,9 +26,9 @@ import {
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDashboardActions } from "@/hooks/use-dashboard-actions";
-import { useTheme } from "next-themes";
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import ThemeToggle from "./theme-toggle";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
@@ -41,39 +39,6 @@ const navItems = [
   { href: "#market-prices", icon: LineChart, label: "marketPrices" },
   { href: "#weather", icon: CloudSun, label: "weather" },
 ];
-
-function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
-    const [isClient, setIsClient] = React.useState(false);
-
-    React.useEffect(() => {
-        setIsClient(true);
-    }, []);
-
-    const toggleTheme = () => {
-        setTheme(theme === "dark" ? "light" : "dark");
-    };
-    
-    if (!isClient) {
-        return null;
-    }
-
-    return (
-        <SidebarMenuItem>
-            <SidebarMenuButton 
-                onClick={toggleTheme} 
-                tooltip={{ children: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode', side: 'right' }} 
-                className="justify-start"
-            >
-                {theme === 'dark' ? <Sun /> : <Moon />}
-                <span className="group-data-[collapsible=icon]:hidden">
-                    {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-                </span>
-            </SidebarMenuButton>
-        </SidebarMenuItem>
-    );
-}
-
 
 export default function AppSidebar() {
   const pathname = usePathname();
@@ -133,7 +98,10 @@ export default function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="p-2 border-t">
+      <SidebarFooter className="p-2 border-t flex flex-col items-center">
+        <div className="pb-4 group-data-[collapsible=icon]:hidden">
+             <ThemeToggle />
+        </div>
         <SidebarMenu>
             <SidebarMenuItem>
                 <SidebarMenuButton
@@ -144,7 +112,6 @@ export default function AppSidebar() {
                     <span className="group-data-[collapsible=icon]:hidden">Settings</span>
                 </SidebarMenuButton>
             </SidebarMenuItem>
-          <ThemeToggle />
            <SidebarMenuItem>
                 <SidebarMenuButton
                     href="/"
