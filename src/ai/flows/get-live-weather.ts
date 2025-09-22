@@ -23,6 +23,11 @@ const OWMWeatherAPIDataSchema = z.object({
     name: z.string(),
     main: z.object({
         temp: z.number(),
+        humidity: z.number(),
+        pressure: z.number(),
+    }),
+    wind: z.object({
+        speed: z.number(),
     }),
     weather: z.array(z.object({
         main: z.string(),
@@ -49,6 +54,9 @@ const WeatherAPIAPIDataSchema = z.object({
     }),
     current: z.object({
         temp_c: z.number(),
+        humidity: z.number(),
+        pressure_mb: z.number(),
+        wind_kph: z.number(),
         condition: z.object({
             text: z.string(),
             code: z.number(),
@@ -56,7 +64,7 @@ const WeatherAPIAPIDataSchema = z.object({
     }),
     forecast: z.object({
         forecastday: z.array(z.object({
-            hour: z.array(z.object({
+             hour: z.array(z.object({
                 time_epoch: z.number(),
                 time: z.string(),
                 temp_c: z.number(),
@@ -133,7 +141,7 @@ const fetchWeatherFromWeatherAPI = ai.defineTool(
     async ({ query }) => {
         const apiKey = process.env.WEATHERAPI_API_KEY;
         if (!apiKey) throw new Error("WEATHERAPI_API_KEY is not set.");
-        const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${query}&days=1&aqi=no&alerts=no`;
+        const url = `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${query}&days=1&aqi=yes&alerts=no`;
         const response = await fetch(url);
         if (!response.ok) {
              const errorBody = await response.json();
@@ -213,6 +221,11 @@ const getLiveWeatherOWM = ai.defineFlow(
         condition: weather.weather[0].description,
         icon: mapOwmIcon(weather.weather[0].main),
         forecast: processedForecast,
+        humidity: weather.main.humidity,
+        windSpeed: Math.round(weather.wind.speed * 3.6), // m/s to km/h
+        pressure: weather.main.pressure,
+        aqi: 30, // Placeholder
+        realFeel: Math.round(weather.main.temp), // Placeholder
     };
   }
 );
@@ -258,6 +271,11 @@ const getLiveWeatherWeatherAPI = ai.defineFlow(
         condition: data.current.condition.text,
         icon: mapWeatherApiIcon(data.current.condition.code),
         forecast: processedForecast,
+        humidity: data.current.humidity,
+        windSpeed: Math.round(data.current.wind_kph),
+        pressure: Math.round(data.current.pressure_mb),
+        aqi: 30, // Placeholder
+        realFeel: Math.round(data.current.temp_c), // Placeholder
     };
   }
 );

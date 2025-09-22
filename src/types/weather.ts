@@ -17,5 +17,10 @@ export const WeatherDataSchema = z.object({
     temperature: z.number().describe('The forecasted temperature in Celsius.'),
     icon: z.enum(["Cloud", "CloudRain", "Sun", "CloudSun"]).describe('An appropriate icon name for the forecasted condition.'),
   })).describe('An array of 4 forecast items for the next few hours.'),
+  humidity: z.number().describe('The current humidity percentage.'),
+  windSpeed: z.number().describe('The current wind speed in km/h.'),
+  pressure: z.number().describe('The current atmospheric pressure in mbar.'),
+  aqi: z.number().describe('The Air Quality Index.'),
+  realFeel: z.number().describe('The "real feel" temperature.'),
 });
 export type WeatherData = z.infer<typeof WeatherDataSchema>;
