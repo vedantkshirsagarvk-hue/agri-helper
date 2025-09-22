@@ -21,15 +21,17 @@ import {
   Moon,
   Sun,
   ShoppingBag,
+  LogOut,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDashboardActions } from "@/hooks/use-dashboard-actions";
 import { useTheme } from "next-themes";
 import * as React from "react";
+import { useRouter } from "next/navigation";
 
 const navItems = [
-  { href: "/", icon: LayoutDashboard, label: "dashboard" },
+  { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
   { href: "/store", icon: ShoppingBag, label: "store" },
   { action: "openChatbot", icon: Bot, label: "chatbot" },
   { action: "openPestDetector", icon: ScanEye, label: "pestDetector" },
@@ -72,6 +74,7 @@ function ThemeToggle() {
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { t } = useTranslation();
   const { openChatbot, openPestDetector } = useDashboardActions();
 
@@ -82,10 +85,20 @@ export default function AppSidebar() {
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    const targetId = href.substring(1);
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+    if (pathname !== '/dashboard') {
+        router.push('/dashboard');
+        setTimeout(() => {
+            const targetElement = document.getElementById(href.substring(1));
+            if (targetElement) {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 300);
+    } else {
+        const targetId = href.substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
     }
   };
 
@@ -129,6 +142,16 @@ export default function AppSidebar() {
                 </SidebarMenuButton>
             </SidebarMenuItem>
           <ThemeToggle />
+           <SidebarMenuItem>
+                <SidebarMenuButton
+                    href="/"
+                    tooltip={{ children: 'Logout', side: 'right' }}
+                    className="justify-start"
+                >
+                    <LogOut />
+                    <span className="group-data-[collapsible=icon]:hidden">Logout</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
