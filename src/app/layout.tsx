@@ -6,7 +6,7 @@ import { TranslationProvider } from '@/lib/i18n';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'GrAIdian',
+  title: 'Crop Adviser',
   description: 'Smart, localized, real-time agricultural support for farmers.',
 };
 
