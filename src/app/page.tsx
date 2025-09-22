@@ -2,6 +2,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,17 +56,15 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden">
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute z-0 h-full w-full object-cover"
-      >
-        <source src="https://firebasestorage.googleapis.com/v0/b/genkit-918a9.appspot.com/o/prototyping%2F9291185-hd_1920_1080_24fps.mp4?alt=media&token=e5876356-85c8-47a2-9493-0248f764a7cc" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <div className="absolute inset-0 z-10 bg-background/60 backdrop-blur-sm" />
+      <Image
+        src="https://picsum.photos/seed/agriculture/1920/1080"
+        alt="Agriculture background"
+        fill
+        className="absolute z-0 object-cover"
+        data-ai-hint="agriculture field"
+        priority
+      />
+      <div className="absolute inset-0 z-10 bg-background/70 backdrop-blur-sm" />
       
       <div className="relative z-20 flex flex-col items-center p-4">
         <Card className="w-full max-w-sm bg-background/80">
