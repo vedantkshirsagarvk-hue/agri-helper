@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
@@ -59,10 +60,17 @@ export const LocationProvider: React.FC<LocationProviderProps> = ({ children }) 
   };
   
   const value = {
-    location: isMounted ? location : null,
+    location,
     setLocation: handleSetLocation,
   };
 
+  if (!isMounted) {
+    return (
+      <LocationContext.Provider value={{ location: null, setLocation: () => {} }}>
+        {children}
+      </LocationContext.Provider>
+    );
+  }
 
   return (
     <LocationContext.Provider value={value}>
