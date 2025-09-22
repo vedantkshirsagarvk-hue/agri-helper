@@ -53,14 +53,14 @@ export default function LandingPage() {
             <LanguageSelector />
             <Button variant="outline" asChild>
                 <Link href="/login">
-                    <LogIn />
+                    <LogIn className="sm:hidden" />
                     <span className="hidden sm:inline-block">Login</span>
                 </Link>
             </Button>
             <Button asChild>
                 <Link href="/dashboard">
                     <span className="hidden sm:inline-block">Go to App</span>
-                    <ArrowRight />
+                    <ArrowRight className="sm:hidden" />
                 </Link>
             </Button>
           </div>
