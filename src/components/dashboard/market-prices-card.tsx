@@ -163,7 +163,7 @@ export default function MarketPricesCard({ location }: MarketPricesCardProps) {
   return (
     <div 
       id="market-prices"
-      className="perspective-container lg:col-span-2"
+      className="perspective-container"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       ref={containerRef}

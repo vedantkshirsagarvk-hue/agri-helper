@@ -39,19 +39,20 @@ function Dashboard() {
         <SidebarInset>
           <Header />
           <main className="p-4 sm:p-6 lg:p-8">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-              <div className="lg:col-span-3">
-                <h1 className="font-headline text-3xl font-bold text-foreground animate-fade-in-down">
+            <div className="mb-6">
+                 <h1 className="font-headline text-3xl font-bold text-foreground animate-fade-in-down">
                   Dashboard
                 </h1>
-              </div>
-              
+            </div>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <QuickActionsCard
                 onChatbotOpen={() => setChatbotOpen(true)}
                 onPestDetectorOpen={() => setPestDetectorOpen(true)}
               />
               <WeatherCard location={location} />
-              <MarketPricesCard location={location} />
+              <div className="lg:col-span-2">
+                <MarketPricesCard location={location} />
+              </div>
             </div>
           </main>
         </SidebarInset>
@@ -69,13 +70,15 @@ function DashboardLoading() {
             <SidebarInset>
                 <Header />
                 <main className="p-4 sm:p-6 lg:p-8">
-                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-                        <div className="lg:col-span-3">
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                        <div className="lg:col-span-2">
                              <Skeleton className="h-10 w-48" />
                         </div>
                         <Skeleton className="h-48 rounded-lg" />
                         <Skeleton className="h-48 rounded-lg" />
-                        <Skeleton className="h-96 rounded-lg lg:col-span-2" />
+                        <div className="lg:col-span-2">
+                            <Skeleton className="h-96 rounded-lg" />
+                        </div>
                     </div>
                 </main>
             </SidebarInset>
