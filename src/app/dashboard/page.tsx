@@ -11,7 +11,6 @@ import QuickActionsCard from "@/components/dashboard/quick-actions-card";
 import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
 import { LocationProvider, useLocation } from "@/hooks/use-location";
 import { Skeleton } from "@/components/ui/skeleton";
-import WeatherCard from "@/components/dashboard/weather-card";
 
 const AiChatbot = dynamic(() => import("@/components/dashboard/ai-chatbot"), {
   ssr: false,
@@ -45,11 +44,12 @@ function Dashboard() {
                 </h1>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <QuickActionsCard
-                    onChatbotOpen={() => setChatbotOpen(true)}
-                    onPestDetectorOpen={() => setPestDetectorOpen(true)}
-                />
-                <WeatherCard location={location} />
+                <div className="w-full lg:col-span-2">
+                    <QuickActionsCard
+                        onChatbotOpen={() => setChatbotOpen(true)}
+                        onPestDetectorOpen={() => setPestDetectorOpen(true)}
+                    />
+                </div>
                 <div className="w-full lg:col-span-2">
                     <MarketPricesCard location={location} />
                 </div>
@@ -74,8 +74,9 @@ function DashboardLoading() {
                         <div className="lg:col-span-2">
                              <Skeleton className="h-10 w-48" />
                         </div>
-                        <Skeleton className="h-48 rounded-lg" />
-                        <Skeleton className="h-48 rounded-lg" />
+                        <div className="lg:col-span-2">
+                            <Skeleton className="h-48 rounded-lg" />
+                        </div>
                         <div className="lg:col-span-2">
                             <Skeleton className="h-96 rounded-lg" />
                         </div>
