@@ -66,6 +66,10 @@ export default function LoginPage() {
       />
       <div className="absolute inset-0 z-10 bg-background/70 backdrop-blur-sm" />
       
+      <div className="absolute top-8 z-20 text-center">
+        <h1 className="font-headline text-5xl font-bold text-white shadow-lg">Crop Adviser</h1>
+      </div>
+
       <div className="relative z-20 flex flex-col items-center p-4">
         <Card className="w-full max-w-sm bg-background/80">
           <CardHeader className="text-center">
@@ -125,7 +129,7 @@ export default function LoginPage() {
       </div>
 
       <div className="absolute bottom-4 left-4 z-20 text-xs text-white/90">
-          <p>&copy; 2024 GrAIdian. All rights reserved.</p>
+          <p>&copy; 2024 Crop Adviser. All rights reserved.</p>
       </div>
     </div>
   );
