@@ -44,7 +44,7 @@ function Dashboard() {
                   Dashboard
                 </h1>
             </div>
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6">
                 <QuickActionsCard
                     onChatbotOpen={() => setChatbotOpen(true)}
                     onPestDetectorOpen={() => setPestDetectorOpen(true)}
@@ -52,7 +52,7 @@ function Dashboard() {
                 <div className="flex justify-center">
                     <WeatherCard location={location} />
                 </div>
-                <div className="lg:col-span-2">
+                <div className="w-full">
                     <MarketPricesCard location={location} />
                 </div>
             </div>
