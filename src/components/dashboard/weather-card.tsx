@@ -32,9 +32,10 @@ export default function WeatherCard({ location }: WeatherCardProps) {
   const { t } = useTranslation();
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [currentTime, setCurrentTime] = useState(new Date());
+  const [currentTime, setCurrentTime] = useState<Date | null>(null);
 
   useEffect(() => {
+    setCurrentTime(new Date());
     const timer = setInterval(() => {
       setCurrentTime(new Date());
     }, 1000 * 60); // Update every minute
@@ -72,28 +73,30 @@ export default function WeatherCard({ location }: WeatherCardProps) {
     return date.toLocaleDateString('en-US', { weekday: 'short', month: 'numeric', day: 'numeric' }).toUpperCase();
   };
 
-  if (isLoading) {
-    return (
-      <div className="card flex items-center justify-center">
+  const CardSkeleton = () => (
+     <div className="flex items-center justify-center rounded-lg h-48 w-full bg-muted">
         <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
-    );
+  )
+
+  if (isLoading) {
+    return <CardSkeleton />;
   }
 
   if (!location && !isLoading) {
     return (
-      <div className="card flex items-center justify-center p-4 text-center">
+      <div className="flex items-center justify-center rounded-lg h-48 w-full bg-muted p-4 text-center">
         <p className="text-muted-foreground">Select a location to see the weather.</p>
       </div>
     );
   }
 
-  if (!weatherData) {
-    return null;
+  if (!weatherData || !currentTime) {
+    return <CardSkeleton />;
   }
 
   return (
-    <div className="card">
+    <div className="card h-full w-full">
       <section className="info-section">
         <div className="background-design">
           <div className="circle"></div>

@@ -44,15 +44,13 @@ function Dashboard() {
                   Dashboard
                 </h1>
             </div>
-            <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <QuickActionsCard
                     onChatbotOpen={() => setChatbotOpen(true)}
                     onPestDetectorOpen={() => setPestDetectorOpen(true)}
                 />
-                <div className="flex justify-center">
-                  <WeatherCard location={location} />
-                </div>
-                <div className="w-full">
+                <WeatherCard location={location} />
+                <div className="w-full lg:col-span-2">
                     <MarketPricesCard location={location} />
                 </div>
             </div>
