@@ -105,9 +105,6 @@ export function LocationSelector() {
 
   return (
     <>
-      <span className="text-sm text-muted-foreground hidden sm:inline">
-        {location ? `${location.district}, ${location.state}` : t('selectLocation')}
-      </span>
       <Button
         variant="outline"
         className="border px-3 py-2 rounded-md flex items-center text-sm"
