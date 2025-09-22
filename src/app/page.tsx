@@ -13,142 +13,153 @@ import {
   Instagram,
   Twitter,
 } from "lucide-react";
+import Link from "next/link";
 
-// This is a single-file component that includes its own styles.
-// In a larger app, these styles would typically be in a separate CSS file.
-const PageSpecificStyles = () => (
-  <style jsx global>{`
-    /* Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;500&display=swap');
-
-    .font-orbitron { font-family: 'Orbitron', sans-serif; }
-    .font-roboto { font-family: 'Roboto', sans-serif; }
-
-    /* Custom App Styles */
-    .app-bg { background-color: #f0f5f0; }
-    .text-main { color: #333; }
-
-    /* Navbar */
-    .nav-bg { background-color: #4CAF50; }
-    .nav-text { color: #fff; }
-
-    /* Hero Section */
-    .hero-bg {
-      background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1582344442367-7986f96be1f7?auto=format&fit=crop&w=1470&q=80') no-repeat center/cover;
-    }
-    .hero-text { color: #fff; }
-    .hero-button { background-color: #FFEB3B; color: #333; transition: 0.3s; }
-    .hero-button:hover { background-color: #FFC107; transform: scale(1.05); }
-
-    /* Dashboard Cards */
-    .dashboard-card {
-      background-color: #fff;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
-    }
-    .dashboard-card:hover { transform: translateY(-5px); }
-    .card-title-color { color: #4CAF50; }
-
-    /* Footer */
-    .footer-bg { background-color: #8D6E63; }
-    .footer-text { color: #fff; }
-    .footer-link { color: #FFEB3B; }
-    .footer-link:hover { text-decoration: underline; }
-  `}</style>
-);
-
-const Card = ({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) => (
-    <div className="dashboard-card p-6 rounded-lg">
-        <h3 className="font-orbitron font-bold text-xl mb-4 card-title-color flex items-center gap-2">
+const FeatureCard = ({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) => (
+    <div className="flex flex-col items-center p-6 text-center bg-card rounded-lg shadow-md transition-transform hover:-translate-y-1">
+        <div className="p-3 mb-4 rounded-full bg-primary/10 text-primary">
             {icon}
-            {title}
-        </h3>
-        <div className="font-roboto text-main">{children}</div>
+        </div>
+        <h3 className="mb-2 text-xl font-bold font-headline">{title}</h3>
+        <p className="text-muted-foreground">{description}</p>
     </div>
 );
 
-export default function AgriSmartPage() {
-    
-    // Sample Data
-    const crops = [
-      {name:'Wheat', status:'Healthy'},
-      {name:'Rice', status:'Needs Water'},
-      {name:'Corn', status:'Good'},
-    ];
+export default function LandingPage() {
+    return (
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm">
+        <div className="container mx-auto flex items-center justify-between h-16 px-4 md:px-6">
+            <Link href="/" className="flex items-center gap-2">
+                <Leaf className="h-7 w-7 text-primary" />
+                <span className="text-xl font-bold font-headline text-primary">
+                    Crop Adviser
+                </span>
+            </Link>
+          <nav className="hidden gap-6 md:flex">
+            <Link href="#features" className="text-sm font-medium transition-colors hover:text-primary">Features</Link>
+            <Link href="#about" className="text-sm font-medium transition-colors hover:text-primary">About</Link>
+            <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">Contact</Link>
+          </nav>
+          <Link href="/dashboard">
+              <button className="inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
+                Go to App
+              </button>
+          </Link>
+        </div>
+      </header>
 
-    const weather = {
-        temp: '28',
-        humidity: '75',
-        condition: 'Partly Cloudy'
-    };
-
-    const marketPrices = [
-      {crop:'Wheat', price:'₹2200/qtl'},
-      {crop:'Rice', price:'₹1800/qtl'},
-      {crop:'Corn', price:'₹2000/qtl'}
-    ];
-
-    const laborData = [
-      {date:'22 Sep', available:5},
-      {date:'23 Sep', available:10},
-    ];
-
-  return (
-    <>
-      <PageSpecificStyles />
-      <div className="font-roboto app-bg text-main min-h-screen">
-        
-        {/* Navbar */}
-        <nav className="nav-bg flex justify-between items-center px-8 py-4 shadow-md">
-            <h1 className="font-orbitron text-2xl font-bold nav-text">AgriSmart</h1>
-            <ul className="hidden md:flex list-none gap-6 nav-text font-medium">
-                <li className="cursor-pointer hover:underline">Home</li>
-                <li className="cursor-pointer hover:underline">Dashboard</li>
-                <li className="cursor-pointer hover:underline">Profile</li>
-            </ul>
-        </nav>
-
+      <main className="flex-1">
         {/* Hero Section */}
-        <section className="hero-bg flex flex-col items-center justify-center text-center p-8 min-h-[70vh]">
-            <h2 className="font-orbitron text-5xl font-bold hero-text mb-5 shadow-lg">Grow Smarter, Farm Better</h2>
-            <p className="text-xl hero-text mb-8 max-w-2xl">
-                Real-time updates on crops, weather, market prices, and labor availability.
+        <section className="relative py-20 md:py-32 lg:py-40">
+           <div
+            aria-hidden="true"
+            className="absolute inset-0 grid grid-cols-2 -space-x-52 opacity-40 dark:opacity-20"
+            >
+            <div className="blur-[106px] h-56 bg-gradient-to-br from-primary to-purple-400 dark:from-blue-700"></div>
+            <div className="blur-[106px] h-32 bg-gradient-to-r from-cyan-400 to-sky-300 dark:to-indigo-600"></div>
+            </div>
+          <div className="container mx-auto px-4 text-center md:px-6">
+            <h1 className="mb-4 font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+              Smart Farming for a Better Harvest
+            </h1>
+            <p className="mx-auto max-w-3xl text-lg text-muted-foreground md:text-xl">
+              Get real-time AI-powered insights for crop management, pest detection, market prices, and weather forecasts. Everything a modern farmer needs.
             </p>
-            <a href="/dashboard" className="hero-button font-bold py-3 px-6 rounded-lg text-lg">
-                Get Started
-            </a>
+            <div className="mt-8 flex justify-center gap-4">
+              <Link href="/dashboard">
+                <button className="inline-flex h-12 items-center justify-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
+                  Get Started
+                </button>
+              </Link>
+              <Link href="#features">
+                 <button className="inline-flex h-12 items-center justify-center rounded-md border border-input bg-background px-8 text-sm font-medium shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground">
+                  Learn More
+                </button>
+              </Link>
+            </div>
+          </div>
         </section>
 
-        {/* Dashboard Section */}
-        <section className="py-16 px-8" id="dashboard">
-            <div className="container mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <Card icon={<Leaf />} title="Crop Info">
-                    {crops.map(c => <p key={c.name} className="mb-1">{c.name}: <span className="font-medium">{c.status}</span></p>)}
-                </Card>
-                <Card icon={<Cloud />} title="Weather Updates">
-                    <p>Temp: {weather.temp}°C</p>
-                    <p>Humidity: {weather.humidity}%</p>
-                    <p>Condition: {weather.condition}</p>
-                </Card>
-                <Card icon={<DollarSign />} title="Market Prices">
-                    {marketPrices.map(m => <p key={m.crop} className="mb-1">{m.crop}: <span className="font-medium">{m.price}</span></p>)}
-                </Card>
-                <Card icon={<Users />} title="Labor Availability">
-                     {laborData.map(l => <p key={l.date} className="mb-1">{l.date}: <span className="font-medium">{l.available} workers</span></p>)}
-                </Card>
+        {/* Features Section */}
+        <section id="features" className="py-16 md:py-24 bg-muted/50">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="text-center">
+              <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">All-in-One Farming Toolkit</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+                From planting to harvest, our tools provide the support you need.
+              </p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              <FeatureCard 
+                icon={<ScanEye className="w-8 h-8" />} 
+                title="Pest & Disease Diagnosis"
+                description="Upload a photo of your crop to instantly identify issues and get remedy recommendations."
+              />
+              <FeatureCard 
+                icon={<Cloud className="w-8 h-8" />} 
+                title="Hyperlocal Weather"
+                description="Get accurate, real-time weather forecasts for your specific location to plan your activities."
+              />
+              <FeatureCard 
+                icon={<DollarSign className="w-8 h-8" />} 
+                title="Market Price Tracking"
+                description="Track current market prices for your crops in nearby mandis to maximize your profit."
+              />
+              <FeatureCard 
+                icon={<Bot className="w-8 h-8" />} 
+                title="AI Farming Assistant"
+                description="Ask our AI assistant anything about farming, from crop cycles to fertilizer use."
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* About Section */}
+        <section id="about" className="py-16 md:py-24">
+            <div className="container mx-auto px-4 md:px-6">
+                <div className="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">Empowering Farmers with Technology</h2>
+                        <p className="mt-4 text-lg text-muted-foreground">
+                            Crop Adviser was built with a simple mission: to bring the power of modern technology to the fingertips of every farmer. We believe that by providing access to real-time data and intelligent tools, we can help you make more informed decisions, increase your yield, and build a more sustainable future for agriculture.
+                        </p>
+                         <p className="mt-4 text-muted-foreground">
+                            Our platform integrates advanced AI, hyperlocal weather data, and real-time market information into a simple, easy-to-use interface that works for you.
+                        </p>
+                    </div>
+                    <div className="relative h-80 w-full rounded-lg">
+                         <Image 
+                            src="https://picsum.photos/seed/farmer-using-tech/800/600"
+                            alt="Farmer using technology in a field"
+                            fill
+                            className="rounded-lg object-cover"
+                            data-ai-hint="farmer technology"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                    </div>
+                </div>
             </div>
         </section>
-        
-        {/* Footer */}
-        <footer className="footer-bg footer-text text-center p-5">
-            <p className="mb-2">&copy; 2025 AgriSmart. All Rights Reserved.</p>
-            <div className="flex justify-center gap-4">
-                <a href="#" className="footer-link"><Facebook size={20} /></a>
-                <a href="#" className="footer-link"><Instagram size={20} /></a>
-                <a href="#" className="footer-link"><Twitter size={20} /></a>
+      </main>
+
+      {/* Footer */}
+      <footer id="contact" className="border-t bg-muted/50">
+        <div className="container mx-auto px-4 py-8 md:px-6">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <div className="flex items-center gap-2">
+                <Leaf className="h-6 w-6 text-primary" />
+                <span className="font-bold">Crop Adviser</span>
             </div>
-        </footer>
-      </div>
-    </>
+            <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Crop Adviser. All Rights Reserved.</p>
+            <div className="flex gap-4">
+              <a href="#" className="text-muted-foreground transition-colors hover:text-primary"><Twitter className="h-5 w-5" /></a>
+              <a href="#" className="text-muted-foreground transition-colors hover:text-primary"><Facebook className="h-5 w-5" /></a>
+              <a href="#" className="text-muted-foreground transition-colors hover:text-primary"><Instagram className="h-5 w-5" /></a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
