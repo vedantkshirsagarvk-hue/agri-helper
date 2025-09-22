@@ -5,7 +5,6 @@ import * as React from "react";
 import Image from "next/image";
 import { useSearchParams } from 'next/navigation';
 import Header from "@/components/header";
-import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
 import { LocationProvider } from "@/hooks/use-location";
 import { useTranslation } from "@/hooks/use-translation";
 import { allProducts, Product } from "@/lib/products";
@@ -14,9 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Logo } from "@/components/logo";
-import ThemeToggle from "@/components/theme-toggle";
-import { Settings, LogOut, LayoutDashboard } from "lucide-react";
+import Sidebar from "@/components/sidebar";
 
 function StorePageContent() {
   const { t } = useTranslation();
@@ -54,26 +51,7 @@ function StorePageContent() {
 
   return (
     <div className="flex min-h-screen w-full">
-      <nav className="hidden md:flex flex-col items-center gap-4 px-2 sm:py-5 bg-card border-r">
-          <div className="flex h-14 w-14 items-center justify-center rounded-lg md:h-10 md:w-10 mb-4">
-            <Logo />
-          </div>
-          <a href="/dashboard" className="flex h-14 w-14 items-center justify-center rounded-lg bg-primary text-primary-foreground md:h-10 md:w-10">
-            <LayoutDashboard className="h-5 w-5" />
-          </a>
-           <a href="/store" className="flex h-14 w-14 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-10 md:w-10">
-            <ShoppingCart className="h-5 w-5" />
-          </a>
-           <div className="mt-auto flex flex-col items-center gap-4">
-              <ThemeToggle />
-              <a href="#" className="flex h-14 w-14 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-10 md:w-10">
-                <Settings className="h-5 w-5" />
-              </a>
-              <a href="/" className="flex h-14 w-14 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-10 md:w-10">
-                <LogOut className="h-5 w-5" />
-              </a>
-           </div>
-        </nav>
+      <Sidebar />
       <div className="flex flex-col flex-1">
           <Header />
           <main className="p-4 sm:p-6 lg:p-8 flex-1">
