@@ -6,12 +6,12 @@ import Image from "next/image";
 import {
   Cloud,
   DollarSign,
-  Droplets,
   Leaf,
-  Users,
   Facebook,
   Instagram,
   Twitter,
+  ScanEye,
+  Bot,
 } from "lucide-react";
 import Link from "next/link";
 
