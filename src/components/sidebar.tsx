@@ -30,21 +30,21 @@ import ThemeToggle from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 
 const NAV_ITEMS = [
+  { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
   { href: "/store", icon: ShoppingCart, label: "store" },
 ];
 
-const DASHBOARD_ITEMS = [
-  { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
-  { href: "/dashboard#weather", icon: Cloud, label: 'weather' },
-  { href: "/dashboard#market-prices", icon: BarChart, label: 'marketPrices' },
-];
 
 const ACTION_ITEMS = [
     { id: 'ai-assistant', icon: Bot, label: 'chatbot' },
     { id: 'diagnose-crop', icon: ScanEye, label: 'pestDetector' },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  isSheet?: boolean;
+}
+
+export default function Sidebar({ isSheet = false }: SidebarProps) {
   const pathname = usePathname();
   const { t } = useTranslation();
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -56,7 +56,7 @@ export default function Sidebar() {
   }
 
   const renderTooltip = (item: {label: string}, children: React.ReactNode) => {
-    if (isCollapsed) {
+    if (isCollapsed && !isSheet) {
       return (
          <TooltipProvider>
           <Tooltip delayDuration={0}>
@@ -68,83 +68,70 @@ export default function Sidebar() {
     }
     return children;
   }
+  
+  const collapsible = isCollapsed && !isSheet;
 
   return (
     <aside
       className={cn(
-        "hidden sm:flex flex-col border-r bg-background transition-all duration-300",
-        isCollapsed ? "w-16" : "w-64"
+        "flex-col border-r bg-background transition-all duration-300",
+        isSheet ? "flex h-full" : "hidden sm:flex",
+        collapsible ? "w-16" : "w-64",
       )}
-      data-collapsible={isCollapsed ? 'icon' : 'full'}
+      data-collapsible={collapsible ? 'icon' : 'full'}
     >
-      <div className={cn("flex h-16 items-center border-b", isCollapsed ? 'justify-center' : 'px-6')}>
+      <div className={cn("flex h-16 items-center border-b", collapsible ? 'justify-center' : 'px-6')}>
           <a href="/dashboard">
-            <Logo />
+            <Logo isCollapsed={collapsible} />
           </a>
       </div>
-
-      <nav className="flex flex-col gap-1 p-2">
-        {/* Dashboard Items */}
-        {DASHBOARD_ITEMS.map((item) => (
-           <div key={item.href}>
-            {renderTooltip(item,
-              <a href={item.href}>
-                <Button
-                  variant={pathname === item.href ? "secondary" : "ghost"}
-                  className="w-full justify-start"
-                >
-                  <item.icon className="h-5 w-5" />
-                  <span className={cn("ml-4", isCollapsed && "hidden")}>
-                    {t(item.label as any)}
-                  </span>
-                </Button>
-              </a>
-            )}
-          </div>
-        ))}
-        {ACTION_ITEMS.map((item) => (
-             <div key={item.id}>
-              {renderTooltip(item,
-                <Button variant="ghost" className="w-full justify-start" onClick={() => handleActionClick(item.id)}>
-                  <item.icon className="h-5 w-5" />
-                   <span className={cn("ml-4", isCollapsed && "hidden")}>
-                    {t(item.label as any)}
-                  </span>
-                </Button>
-              )}
+      
+      <div className="flex-1 overflow-y-auto">
+        <nav className="flex flex-col gap-1 p-2">
+            {NAV_ITEMS.map((item) => (
+            <div key={item.href}>
+                {renderTooltip(item,
+                <a href={item.href}>
+                    <Button
+                    variant={pathname === item.href ? "secondary" : "ghost"}
+                    className="w-full justify-start"
+                    >
+                    <item.icon className="h-5 w-5" />
+                    <span className={cn("ml-4", collapsible && "hidden")}>
+                        {t(item.label as any)}
+                    </span>
+                    </Button>
+                </a>
+                )}
             </div>
-        ))}
-        
-        <Separator className={cn("my-2", isCollapsed && "mx-auto w-12")} />
+            ))}
+            
+            <Separator className={cn("my-2", collapsible && "mx-auto w-12")} />
 
-        {/* Other Nav Items */}
-        {NAV_ITEMS.map((item) => (
-          <div key={item.href}>
-            {renderTooltip(item,
-              <a href={item.href}>
-                <Button
-                  variant={pathname === item.href ? "secondary" : "ghost"}
-                  className="w-full justify-start"
-                >
-                  <item.icon className="h-5 w-5" />
-                  <span className={cn("ml-4", isCollapsed && "hidden")}>
-                    {t(item.label as any)}
-                  </span>
-                </Button>
-              </a>
-            )}
-          </div>
-        ))}
-      </nav>
+            {ACTION_ITEMS.map((item) => (
+                <div key={item.id}>
+                {renderTooltip(item,
+                    <Button variant="ghost" className="w-full justify-start" onClick={() => handleActionClick(item.id)}>
+                    <item.icon className="h-5 w-5" />
+                    <span className={cn("ml-4", collapsible && "hidden")}>
+                        {t(item.label as any)}
+                    </span>
+                    </Button>
+                )}
+                </div>
+            ))}
+        </nav>
+      </div>
+
 
       {/* Footer Items */}
       <div className="mt-auto p-2">
         <div className="flex flex-col gap-1">
-          <ThemeToggle isCollapsed={isCollapsed} />
+          <ThemeToggle isCollapsed={collapsible} />
           {renderTooltip({label: 'settings'},
             <Button variant="ghost" className="w-full justify-start">
               <Settings className="h-5 w-5" />
-              <span className={cn("ml-4", isCollapsed && "hidden")}>
+              <span className={cn("ml-4", collapsible && "hidden")}>
                 {t("settings")}
               </span>
             </Button>
@@ -153,7 +140,7 @@ export default function Sidebar() {
             <a href="/">
               <Button variant="ghost" className="w-full justify-start">
                 <LogOut className="h-5 w-5" />
-                <span className={cn("ml-4", isCollapsed && "hidden")}>
+                <span className={cn("ml-4", collapsible && "hidden")}>
                   {t("logout")}
                 </span>
               </Button>
@@ -162,11 +149,13 @@ export default function Sidebar() {
         </div>
       </div>
 
-       <div className="p-2 border-t">
-          <Button variant="ghost" size="icon" className="w-full" onClick={() => setIsCollapsed(!isCollapsed)}>
-            {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
-          </Button>
-      </div>
+       {!isSheet && (
+         <div className="p-2 border-t">
+            <Button variant="ghost" size="icon" className="w-full" onClick={() => setIsCollapsed(!isCollapsed)}>
+                {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
+            </Button>
+        </div>
+       )}
     </aside>
   );
 }

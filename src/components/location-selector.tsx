@@ -22,6 +22,7 @@ import { reverseGeocode } from '@/ai/flows/reverse-geocode-flow';
 import { MapPin, Loader2 } from 'lucide-react';
 import allLocations from '@/lib/india-locations.json';
 import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 type State = {
   name: string;
@@ -105,13 +106,16 @@ export function LocationSelector() {
 
   return (
     <>
-      <button
-        className="border px-3 py-2 rounded-md flex items-center text-sm"
+      <Button
+        variant="outline"
+        className="max-w-[200px]"
         onClick={() => handleOpenChange(true)}
       >
-        <MapPin className="mr-2 h-4 w-4" />
-        {location ? "Change Location" : "Set Location"}
-      </button>
+        <MapPin className="mr-2 h-4 w-4 shrink-0" />
+        <span className="truncate">
+          {location ? `${location.district}, ${location.state}` : t('selectLocation')}
+        </span>
+      </Button>
 
       <Dialog open={isLocationModalOpen} onOpenChange={handleOpenChange}>
         <DialogContent>
