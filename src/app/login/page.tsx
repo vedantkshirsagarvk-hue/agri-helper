@@ -67,6 +67,7 @@ export default function LoginPage() {
         fill
         className="object-cover"
         data-ai-hint="lush green field"
+        priority
       />
       <div className="absolute inset-0 bg-black/30" />
       <div className="relative flex min-h-screen items-center justify-center p-4">
