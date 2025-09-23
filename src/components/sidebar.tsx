@@ -10,6 +10,12 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { useTranslation } from "@/hooks/use-translation";
 import { useDashboard } from "@/hooks/use-dashboard-actions";
 import {
@@ -23,13 +29,13 @@ import {
   Bot,
   ScanEye,
   BarChart,
+  ChevronDown,
 } from "lucide-react";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
   { href: "/store", icon: ShoppingCart, label: "store" },
 ];
 
@@ -54,6 +60,20 @@ export default function Sidebar() {
     if (id === 'diagnose-crop') openPestDetector();
   }
 
+  const renderTooltip = (item: {label: string}, children: React.ReactNode) => {
+    if (isCollapsed) {
+      return (
+         <TooltipProvider>
+          <Tooltip delayDuration={0}>
+            <TooltipTrigger asChild>{children}</TooltipTrigger>
+            <TooltipContent side="right">{t(item.label as any)}</TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      )
+    }
+    return children;
+  }
+
   return (
     <aside
       className={cn(
@@ -67,117 +87,92 @@ export default function Sidebar() {
             <Logo />
           </a>
       </div>
-      <nav className="flex flex-col gap-2 p-2">
-        <TooltipProvider>
-          {NAV_ITEMS.map((item) => (
-            <Tooltip key={item.href} delayDuration={0}>
-              <TooltipTrigger asChild>
-                <a href={item.href}>
-                  <Button
-                    variant={pathname === item.href ? "secondary" : "ghost"}
-                    className="w-full justify-start"
-                  >
-                    <item.icon className="h-5 w-5" />
-                    <span className={cn("ml-4", isCollapsed && "hidden")}>
+
+      <nav className="flex flex-col gap-1 p-2">
+        {/* Dashboard Accordion */}
+        <Accordion type="single" collapsible defaultValue="dashboard" className="w-full border-none">
+           <AccordionItem value="dashboard" className="border-none">
+            {renderTooltip({label: 'dashboard'},
+              <a href="/dashboard" className={cn(isCollapsed && 'w-full flex justify-center')}>
+                <AccordionTrigger 
+                  className={cn(
+                    "py-2 px-3 rounded-md text-base font-medium hover:no-underline",
+                    pathname === '/dashboard' ? 'bg-secondary' : 'hover:bg-muted/50',
+                    isCollapsed ? 'w-auto justify-center' : 'justify-start'
+                  )}
+                >
+                  <LayoutDashboard className="h-5 w-5" />
+                  <span className={cn("ml-4", isCollapsed && "hidden")}>{t('dashboard')}</span>
+                  {!isCollapsed && <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform duration-200" />}
+                </AccordionTrigger>
+              </a>
+            )}
+            <AccordionContent className={cn("pt-1", isCollapsed && "hidden")}>
+              <div className="flex flex-col gap-1 pl-6">
+                {ANCHOR_ITEMS.map((item) => (
+                  <a href={item.href} key={item.href}>
+                    <Button variant="ghost" className="w-full justify-start">
+                      <item.icon className="h-5 w-5 mr-3" />
                       {t(item.label as any)}
-                    </span>
-                    <span className="sr-only">{t(item.label as any)}</span>
-                  </Button>
-                </a>
-              </TooltipTrigger>
-              {isCollapsed && (
-                <TooltipContent side="right">
-                  {t(item.label as any)}
-                </TooltipContent>
-              )}
-            </Tooltip>
-          ))}
-           {ACTION_ITEMS.map((item) => (
-            <Tooltip key={item.id} delayDuration={0}>
-              <TooltipTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    className="w-full justify-start"
-                    onClick={() => handleActionClick(item.id)}
-                  >
-                    <item.icon className="h-5 w-5" />
-                    <span className={cn("ml-4", isCollapsed && "hidden")}>
+                    </Button>
+                  </a>
+                ))}
+                {ACTION_ITEMS.map((item) => (
+                    <Button variant="ghost" className="w-full justify-start" key={item.id} onClick={() => handleActionClick(item.id)}>
+                      <item.icon className="h-5 w-5 mr-3" />
                       {t(item.label as any)}
-                    </span>
-                     <span className="sr-only">{t(item.label as any)}</span>
-                  </Button>
-              </TooltipTrigger>
-              {isCollapsed && (
-                <TooltipContent side="right">
-                  {t(item.label as any)}
-                </TooltipContent>
-              )}
-            </Tooltip>
-          ))}
-          {ANCHOR_ITEMS.map((item) => (
-            <Tooltip key={item.href} delayDuration={0}>
-              <TooltipTrigger asChild>
-                <a href={item.href}>
-                  <Button
-                    variant="ghost"
-                    className="w-full justify-start"
-                  >
-                    <item.icon className="h-5 w-5" />
-                    <span className={cn("ml-4", isCollapsed && "hidden")}>
-                      {t(item.label as any)}
-                    </span>
-                    <span className="sr-only">{t(item.label as any)}</span>
-                  </Button>
-                </a>
-              </TooltipTrigger>
-              {isCollapsed && (
-                <TooltipContent side="right">
-                  {t(item.label as any)}
-                </TooltipContent>
-              )}
-            </Tooltip>
-          ))}
-        </TooltipProvider>
-      </nav>
-      <div className="mt-auto p-2">
-        <div className="flex flex-col gap-2">
-          <ThemeToggle />
-           <TooltipProvider>
-            <Tooltip delayDuration={0}>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" className="w-full justify-start">
-                  <Settings className="h-5 w-5" />
+                    </Button>
+                ))}
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        
+        {/* Other Nav Items */}
+        {NAV_ITEMS.map((item) => (
+          <div key={item.href}>
+            {renderTooltip(item,
+              <a href={item.href}>
+                <Button
+                  variant={pathname === item.href ? "secondary" : "ghost"}
+                  className="w-full justify-start"
+                >
+                  <item.icon className="h-5 w-5" />
                   <span className={cn("ml-4", isCollapsed && "hidden")}>
-                    {t("settings")}
+                    {t(item.label as any)}
                   </span>
-                  <span className="sr-only">{t("settings")}</span>
                 </Button>
-              </TooltipTrigger>
-              {isCollapsed && (
-                <TooltipContent side="right">{t("settings")}</TooltipContent>
-              )}
-            </Tooltip>
-          </TooltipProvider>
-          <TooltipProvider>
-            <Tooltip delayDuration={0}>
-              <TooltipTrigger asChild>
-                <a href="/">
-                  <Button variant="ghost" className="w-full justify-start">
-                    <LogOut className="h-5 w-5" />
-                    <span className={cn("ml-4", isCollapsed && "hidden")}>
-                      {t("logout")}
-                    </span>
-                    <span className="sr-only">{t("logout")}</span>
-                  </Button>
-                </a>
-              </TooltipTrigger>
-              {isCollapsed && (
-                <TooltipContent side="right">{t("logout")}</TooltipContent>
-              )}
-            </Tooltip>
-          </TooltipProvider>
+              </a>
+            )}
+          </div>
+        ))}
+      </nav>
+
+      {/* Footer Items */}
+      <div className="mt-auto p-2">
+        <div className="flex flex-col gap-1">
+          <ThemeToggle isCollapsed={isCollapsed} />
+          {renderTooltip({label: 'settings'},
+            <Button variant="ghost" className="w-full justify-start">
+              <Settings className="h-5 w-5" />
+              <span className={cn("ml-4", isCollapsed && "hidden")}>
+                {t("settings")}
+              </span>
+            </Button>
+          )}
+          {renderTooltip({label: 'logout'},
+            <a href="/">
+              <Button variant="ghost" className="w-full justify-start">
+                <LogOut className="h-5 w-5" />
+                <span className={cn("ml-4", isCollapsed && "hidden")}>
+                  {t("logout")}
+                </span>
+              </Button>
+            </a>
+          )}
         </div>
       </div>
+
        <div className="p-2 border-t">
           <Button variant="ghost" size="icon" className="w-full" onClick={() => setIsCollapsed(!isCollapsed)}>
             {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
