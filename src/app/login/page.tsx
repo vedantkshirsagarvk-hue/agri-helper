@@ -144,16 +144,6 @@ export default function LoginPage() {
               <Button type="submit" className="w-full h-12 rounded-full bg-primary/80 hover:bg-primary text-lg font-semibold text-white shadow-lg">
                 Login
               </Button>
-               <div className="relative my-2">
-                    <div className="absolute inset-0 flex items-center">
-                        <span className="w-full border-t border-white/30" />
-                    </div>
-                    <div className="relative flex justify-center text-xs uppercase">
-                        <span className="bg-transparent px-2 text-white/60">
-                        or Sign in with Google
-                        </span>
-                    </div>
-                </div>
                 <Button variant="outline" className="w-full h-12 rounded-full bg-white hover:bg-gray-100 text-gray-700 font-medium shadow-md">
                    <GoogleIcon />
                     Continue with Google
@@ -185,5 +175,3 @@ export default function LoginPage() {
     </div>
   );
 }
-
-    
