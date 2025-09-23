@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Roboto"', 'sans-serif'],
-        headline: ['"Orbitron"', 'sans-serif'],
+        sans: ['"Orbitron"', 'sans-serif'],
+        headline: ['"Roboto"', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
