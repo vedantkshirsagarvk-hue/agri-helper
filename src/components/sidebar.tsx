@@ -36,6 +36,7 @@ const NAV_ITEMS = [
 
 
 const ACTION_ITEMS = [
+    { id: 'market-prices', icon: BarChart, label: 'marketPrices', href: '/dashboard#market-prices' },
     { id: 'ai-assistant', icon: Bot, label: 'chatbot' },
     { id: 'diagnose-crop', icon: ScanEye, label: 'pestDetector' },
 ];
@@ -111,12 +112,23 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
             {ACTION_ITEMS.map((item) => (
                 <div key={item.id}>
                 {renderTooltip(item,
-                    <Button variant="ghost" className={cn("w-full justify-start hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")} onClick={() => handleActionClick(item.id)}>
-                    <item.icon className="h-5 w-5" />
-                    <span className={cn("ml-4", collapsible && "hidden")}>
-                        {t(item.label as any)}
-                    </span>
-                    </Button>
+                    item.href ? (
+                      <a href={item.href}>
+                        <Button variant="ghost" className={cn("w-full justify-start hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")}>
+                          <item.icon className="h-5 w-5" />
+                          <span className={cn("ml-4", collapsible && "hidden")}>
+                              {t(item.label as any)}
+                          </span>
+                        </Button>
+                      </a>
+                    ) : (
+                      <Button variant="ghost" className={cn("w-full justify-start hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")} onClick={() => handleActionClick(item.id)}>
+                        <item.icon className="h-5 w-5" />
+                        <span className={cn("ml-4", collapsible && "hidden")}>
+                            {t(item.label as any)}
+                        </span>
+                      </Button>
+                    )
                 )}
                 </div>
             ))}
