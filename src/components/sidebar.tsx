@@ -11,6 +11,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useTranslation } from "@/hooks/use-translation";
+import { useDashboard } from "@/hooks/use-dashboard-actions";
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -18,20 +19,40 @@ import {
   LogOut,
   ChevronLeft,
   ChevronRight,
+  Cloud,
+  Bot,
+  ScanEye,
+  BarChart,
 } from "lucide-react";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 import { Logo } from "@/components/logo";
 
 const NAV_ITEMS = [
-  { href: "/dashboard", icon: LayoutDashboard },
-  { href: "/store", icon: ShoppingCart },
+  { href: "/dashboard", icon: LayoutDashboard, label: "dashboard" },
+  { href: "/store", icon: ShoppingCart, label: "store" },
 ];
+
+const ACTION_ITEMS = [
+    { id: 'ai-assistant', icon: Bot, label: 'chatbot' },
+    { id: 'diagnose-crop', icon: ScanEye, label: 'pestDetector' },
+];
+
+const ANCHOR_ITEMS = [
+    { href: "/dashboard#weather", icon: Cloud, label: 'weather' },
+    { href: "/dashboard#market-prices", icon: BarChart, label: 'marketPrices' },
+]
 
 export default function Sidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const { openChatbot, openPestDetector } = useDashboard();
+
+  const handleActionClick = (id: string) => {
+    if (id === 'ai-assistant') openChatbot();
+    if (id === 'diagnose-crop') openPestDetector();
+  }
 
   return (
     <aside
@@ -58,15 +79,60 @@ export default function Sidebar() {
                   >
                     <item.icon className="h-5 w-5" />
                     <span className={cn("ml-4", isCollapsed && "hidden")}>
-                      {t(item.href.slice(1) as any || 'dashboard')}
+                      {t(item.label as any)}
                     </span>
-                    <span className="sr-only">{t(item.href.slice(1) as any || 'dashboard')}</span>
+                    <span className="sr-only">{t(item.label as any)}</span>
                   </Button>
                 </a>
               </TooltipTrigger>
               {isCollapsed && (
                 <TooltipContent side="right">
-                  {t(item.href.slice(1) as any || 'dashboard')}
+                  {t(item.label as any)}
+                </TooltipContent>
+              )}
+            </Tooltip>
+          ))}
+           {ACTION_ITEMS.map((item) => (
+            <Tooltip key={item.id} delayDuration={0}>
+              <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start"
+                    onClick={() => handleActionClick(item.id)}
+                  >
+                    <item.icon className="h-5 w-5" />
+                    <span className={cn("ml-4", isCollapsed && "hidden")}>
+                      {t(item.label as any)}
+                    </span>
+                     <span className="sr-only">{t(item.label as any)}</span>
+                  </Button>
+              </TooltipTrigger>
+              {isCollapsed && (
+                <TooltipContent side="right">
+                  {t(item.label as any)}
+                </TooltipContent>
+              )}
+            </Tooltip>
+          ))}
+          {ANCHOR_ITEMS.map((item) => (
+            <Tooltip key={item.href} delayDuration={0}>
+              <TooltipTrigger asChild>
+                <a href={item.href}>
+                  <Button
+                    variant="ghost"
+                    className="w-full justify-start"
+                  >
+                    <item.icon className="h-5 w-5" />
+                    <span className={cn("ml-4", isCollapsed && "hidden")}>
+                      {t(item.label as any)}
+                    </span>
+                    <span className="sr-only">{t(item.label as any)}</span>
+                  </Button>
+                </a>
+              </TooltipTrigger>
+              {isCollapsed && (
+                <TooltipContent side="right">
+                  {t(item.label as any)}
                 </TooltipContent>
               )}
             </Tooltip>

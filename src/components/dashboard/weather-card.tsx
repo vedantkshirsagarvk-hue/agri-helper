@@ -103,7 +103,7 @@ export default function WeatherCard({ location }: WeatherCardProps) {
 
   if (loading) {
     return (
-      <Card>
+      <Card id="weather">
         <CardHeader>
           <CardTitle>{t('weather')}</CardTitle>
         </CardHeader>
@@ -116,7 +116,7 @@ export default function WeatherCard({ location }: WeatherCardProps) {
 
   if (!weather) {
     return (
-      <Card>
+      <Card id="weather">
         <CardHeader>
           <CardTitle>{t('weather')}</CardTitle>
         </CardHeader>
@@ -128,7 +128,7 @@ export default function WeatherCard({ location }: WeatherCardProps) {
   }
 
   return (
-    <Card className="h-full">
+    <Card className="h-full" id="weather">
       <CardHeader>
         <CardTitle>{greeting}</CardTitle>
         <CardDescription>{t('weatherIn')} {weather.city}</CardDescription>

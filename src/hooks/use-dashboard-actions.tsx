@@ -1,31 +1,50 @@
+
 "use client";
 
-import React, { createContext, useContext } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 
 interface DashboardActions {
+  chatbotOpen: boolean;
+  pestDetectorOpen: boolean;
+  setChatbotOpen: (open: boolean) => void;
+  setPestDetectorOpen: (open: boolean) => void;
   openChatbot: () => void;
   openPestDetector: () => void;
 }
 
-const DashboardActionContext = createContext<DashboardActions | undefined>(undefined);
+const DashboardContext = createContext<DashboardActions | undefined>(undefined);
 
-export const useDashboardActions = () => {
-  const context = useContext(DashboardActionContext);
+export const useDashboard = () => {
+  const context = useContext(DashboardContext);
   if (!context) {
-    throw new Error('useDashboardActions must be used within a DashboardActionProvider');
+    throw new Error('useDashboard must be used within a DashboardProvider');
   }
   return context;
 };
 
-interface DashboardActionProviderProps extends DashboardActions {
+interface DashboardProviderProps {
   children: React.ReactNode;
 }
 
-export const DashboardActionProvider: React.FC<DashboardActionProviderProps> = ({ children, openChatbot, openPestDetector }) => {
+export const DashboardProvider: React.FC<DashboardProviderProps> = ({ children }) => {
+  const [chatbotOpen, setChatbotOpen] = useState(false);
+  const [pestDetectorOpen, setPestDetectorOpen] = useState(false);
+
+  const openChatbot = () => setChatbotOpen(true);
+  const openPestDetector = () => setPestDetectorOpen(true);
+
+  const value = {
+    chatbotOpen,
+    pestDetectorOpen,
+    setChatbotOpen,
+    setPestDetectorOpen,
+    openChatbot,
+    openPestDetector
+  }
+
   return (
-    <DashboardActionContext.Provider value={{ openChatbot, openPestDetector }}>
+    <DashboardContext.Provider value={value}>
       {children}
-    </DashboardActionContext.Provider>
+    </DashboardContext.Provider>
   );
 };
-    

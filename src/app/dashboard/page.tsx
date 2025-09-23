@@ -7,7 +7,7 @@ import Header from "@/components/header";
 import MarketPricesCard from "@/components/dashboard/market-prices-card";
 import QuickActionsCard from "@/components/dashboard/quick-actions-card";
 import WeatherCard from "@/components/dashboard/weather-card";
-import { DashboardActionProvider } from "@/hooks/use-dashboard-actions";
+import { DashboardProvider, useDashboard } from "@/hooks/use-dashboard-actions";
 import { LocationProvider, useLocation } from "@/hooks/use-location";
 import { Skeleton } from "@/components/ui/skeleton";
 import Sidebar from "@/components/sidebar";
@@ -24,15 +24,18 @@ const PestDetector = dynamic(() => import("@/components/dashboard/pest-detector"
 
 
 function Dashboard() {
-  const [chatbotOpen, setChatbotOpen] = React.useState(false);
-  const [pestDetectorOpen, setPestDetectorOpen] = React.useState(false);
+  const { 
+    chatbotOpen, 
+    pestDetectorOpen, 
+    setChatbotOpen, 
+    setPestDetectorOpen,
+    openChatbot,
+    openPestDetector
+  } = useDashboard();
   const { location } = useLocation();
 
   return (
-      <DashboardActionProvider 
-        openChatbot={() => setChatbotOpen(true)}
-        openPestDetector={() => setPestDetectorOpen(true)}
-      >
+      <>
         <div className="flex min-h-screen w-full">
           <Sidebar />
           <div className="flex flex-col flex-1">
@@ -49,8 +52,8 @@ function Dashboard() {
                   </div>
                   <div className="lg:col-span-1">
                       <QuickActionsCard
-                          onChatbotOpen={() => setChatbotOpen(true)}
-                          onPestDetectorOpen={() => setPestDetectorOpen(true)}
+                          onChatbotOpen={openChatbot}
+                          onPestDetectorOpen={openPestDetector}
                       />
                   </div>
                   <div className="w-full lg:col-span-3">
@@ -62,7 +65,7 @@ function Dashboard() {
         </div>
         <AiChatbot open={chatbotOpen} onOpenChange={setChatbotOpen} />
         <PestDetector open={pestDetectorOpen} onOpenChange={setPestDetectorOpen} />
-      </DashboardActionProvider>
+      </>
   )
 }
 
@@ -97,9 +100,10 @@ export default function DashboardPage() {
   return (
     <React.Suspense fallback={<DashboardLoading />}>
       <LocationProvider>
-        <Dashboard />
+        <DashboardProvider>
+          <Dashboard />
+        </DashboardProvider>
       </LocationProvider>
     </React.Suspense>
   )
 }
-
