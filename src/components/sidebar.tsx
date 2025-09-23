@@ -74,13 +74,13 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
   return (
     <aside
       className={cn(
-        "flex-col border-r bg-background transition-all duration-300",
+        "flex-col border-r bg-primary text-primary-foreground transition-all duration-300",
         isSheet ? "flex h-full" : "hidden sm:flex",
         collapsible ? "w-16" : "w-64",
       )}
       data-collapsible={collapsible ? 'icon' : 'full'}
     >
-      <div className={cn("flex h-16 items-center border-b", collapsible ? 'justify-center' : 'px-6')}>
+      <div className={cn("flex h-16 items-center border-b border-primary-foreground/20", collapsible ? 'justify-center' : 'px-6')}>
           <a href="/dashboard">
             <Logo isCollapsed={collapsible} />
           </a>
@@ -94,7 +94,7 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
                 <a href={item.href}>
                     <Button
                     variant={pathname === item.href ? "secondary" : "ghost"}
-                    className="w-full justify-start"
+                    className={cn("w-full justify-start", pathname === item.href ? "bg-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/25" : "hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")}
                     >
                     <item.icon className="h-5 w-5" />
                     <span className={cn("ml-4", collapsible && "hidden")}>
@@ -106,12 +106,12 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
             </div>
             ))}
             
-            <Separator className={cn("my-2", collapsible && "mx-auto w-12")} />
+            <Separator className={cn("my-2 bg-primary-foreground/20", collapsible && "mx-auto w-12")} />
 
             {ACTION_ITEMS.map((item) => (
                 <div key={item.id}>
                 {renderTooltip(item,
-                    <Button variant="ghost" className="w-full justify-start" onClick={() => handleActionClick(item.id)}>
+                    <Button variant="ghost" className={cn("w-full justify-start hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")} onClick={() => handleActionClick(item.id)}>
                     <item.icon className="h-5 w-5" />
                     <span className={cn("ml-4", collapsible && "hidden")}>
                         {t(item.label as any)}
@@ -129,7 +129,7 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
         <div className="flex flex-col gap-1">
           <ThemeToggle isCollapsed={collapsible} />
           {renderTooltip({label: 'settings'},
-            <Button variant="ghost" className="w-full justify-start">
+            <Button variant="ghost" className={cn("w-full justify-start hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")}>
               <Settings className="h-5 w-5" />
               <span className={cn("ml-4", collapsible && "hidden")}>
                 {t("settings")}
@@ -138,7 +138,7 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
           )}
           {renderTooltip({label: 'logout'},
             <a href="/">
-              <Button variant="ghost" className="w-full justify-start">
+              <Button variant="ghost" className={cn("w-full justify-start hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground")}>
                 <LogOut className="h-5 w-5" />
                 <span className={cn("ml-4", collapsible && "hidden")}>
                   {t("logout")}
@@ -150,8 +150,8 @@ export default function Sidebar({ isSheet = false }: SidebarProps) {
       </div>
 
        {!isSheet && (
-         <div className="p-2 border-t">
-            <Button variant="ghost" size="icon" className="w-full" onClick={() => setIsCollapsed(!isCollapsed)}>
+         <div className="p-2 border-t border-primary-foreground/20">
+            <Button variant="ghost" size="icon" className="w-full hover:bg-primary-foreground/10 text-primary-foreground/80 hover:text-primary-foreground" onClick={() => setIsCollapsed(!isCollapsed)}>
                 {isCollapsed ? <ChevronRight className="h-5 w-5" /> : <ChevronLeft className="h-5 w-5" />}
             </Button>
         </div>
