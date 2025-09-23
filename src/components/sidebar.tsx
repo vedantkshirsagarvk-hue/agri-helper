@@ -95,6 +95,7 @@ export default function Sidebar() {
             {renderTooltip({label: 'dashboard'},
               <a href="/dashboard" className={cn(isCollapsed && 'w-full flex justify-center')}>
                 <AccordionTrigger 
+                  showChevron={!isCollapsed}
                   className={cn(
                     "py-2 px-3 rounded-md text-base font-medium hover:no-underline",
                     pathname === '/dashboard' ? 'bg-secondary' : 'hover:bg-muted/50',
@@ -103,7 +104,7 @@ export default function Sidebar() {
                 >
                   <LayoutDashboard className="h-5 w-5" />
                   <span className={cn("ml-4", isCollapsed && "hidden")}>{t('dashboard')}</span>
-                  {!isCollapsed && <ChevronDown className="ml-auto h-4 w-4 shrink-0 transition-transform duration-200" />}
+                  
                 </AccordionTrigger>
               </a>
             )}
